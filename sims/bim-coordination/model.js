@@ -95,7 +95,7 @@ export function toEngineScenario(raw) {
       { id: 'review', title: 'Coordination review', short: 'Review', decisions, events: [] },
       { id: 'site', title: 'Construction', short: 'Construction', decisions: [], events: [...events, ...(raw.siteEvents || [])] },
     ],
-    report: raw.report,
+    report: raw.report, glossary: raw.glossary,
   };
 }
 

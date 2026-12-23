@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Review pack · Novatr simulators</title>
+  <link rel="stylesheet" href="./shared/css/base.css">
+  <style>
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tabs button { border: 2px solid var(--gray-200); background: #fff; border-radius: var(--radius-control); padding: 10px 16px; font-weight: 600; cursor: pointer; color: var(--gray-600); }
+    .tabs button[aria-pressed="true"] { border-color: var(--accent-500); background: var(--accent-25); color: var(--text-main); }
+    table.data td { min-width: 90px; } table.data td.ref { white-space: nowrap; font-weight: 600; color: var(--gray-600); min-width: 0; }
+    .verdict { display: grid; gap: 6px; min-width: 210px; }
+    .verdict__row { display: flex; gap: 4px; }
+    .verdict button { border: 1px solid var(--gray-300); background: #fff; border-radius: var(--radius-small); padding: 4px 10px; font-size: var(--text-xs); font-weight: 600; cursor: pointer; color: var(--gray-600); }
+    .verdict button[aria-pressed="true"][data-v="ok"] { background: var(--positive-bg); border-color: var(--success-500); color: var(--text-main); }
+    .verdict button[aria-pressed="true"][data-v="change"] { background: var(--negative-bg); border-color: var(--orange-dark-400); color: var(--text-main); }
+    .verdict textarea { font: inherit; font-size: var(--text-sm); border: 1px solid var(--gray-300); border-radius: var(--radius-small); padding: 6px 8px; min-height: 34px; resize: vertical; width: 100%; }
+    .progress { position: sticky; top: 61px; z-index: 5; background: var(--gray-50); padding: 10px 0; }
+    @media print { .verdict button:not([aria-pressed="true"]) { display: none; } .progress, .tabs { display: none; } table.data { font-size: 11px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar__row">
+    <a class="brand" href="./index.html"><span class="brand__mark"></span>Novatr<span class="brand__sub">simulators</span></a>
+    <span class="topbar__title">Review pack for subject experts</span>
+    <span class="topbar__spacer"></span>
+    <span class="pill pill--draft">Draft: needs SME review</span>
+  </div></header>
+  <main class="page" id="main"><p>Loading…</p></main>
+  <script type="module">
+    import { h, loadScenario, showFatal } from './shared/js/ui.js';
+    import { buildReview } from './shared/js/review.js';
+    import { toEngineScenario } from './sims/bim-coordination/model.js';
+
+    const SIMS = [['construction-pm', 'Construction project manager'], ['bim-coordination', 'BIM coordination']];
+    const main = document.getElementById('main');
+    const key = (id, version) => `novatr-sim-review:${id}:${version}`;
+    let current = new URLSearchParams(location.search).get('sim') || SIMS[0][0];
+
+    async function show(id) {
+      current = id;
+      let raw;
+      try { raw = await loadScenario(`./sims/${id}/scenario.json`); } catch (e) { showFatal(e); return; }
+      const scenario = raw.kind === 'clash-coordination' ? toEngineScenario(raw) : raw;
+      const pack = buildReview(scenario, raw);
+      const store = key(pack.id, pack.version);
+      let notes = {}; try { notes = JSON.parse(localStorage.getItem(store) || '{}'); } catch {}
+      const saveNotes = () => { try { localStorage.setItem(store, JSON.stringify(notes)); } catch {} progress(); };
+      const bar = h('div', { class: 'progress row row--between' });
+      function progress() {
+        const done = Object.values(notes).filter((n) => n.v).length;
+        const changes = Object.values(notes).filter((n) => n.v === 'change').length;
+        bar.replaceChildren(
+          h('strong', {}, `${done} of ${pack.count} lines reviewed · ${changes} marked for change`),
+          h('div', { class: 'row' },
+            h('button', { class: 'btn btn--secondary btn--small', type: 'button', onClick: exportCsv }, 'Download my review (spreadsheet)'),
+            h('button', { class: 'btn btn--quiet', type: 'button', onClick: () => window.print() }, 'Print')));
+      }
+      function exportCsv() {
+        const q = (t) => `"${String(t ?? '').replace(/"/g, '""')}"`;
+        const lines = [['Simulation', 'Version', 'Section', 'Ref', 'Item', 'Details', 'SME verdict', 'SME comment'].map(q).join(',')];
+        for (const s of pack.sections) for (const r of s.rows) {
+          const n = notes[r.ref] || {};
+          lines.push([pack.title, pack.version, s.title, r.ref, r.cells[0], r.cells.slice(1).join(' | '), n.v === 'ok' ? 'OK' : n.v === 'change' ? 'Change' : '', n.c || ''].map(q).join(','));
+        }
+        const a = h('a', { href: URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv' })), download: `${pack.id}-review-v${pack.version}.csv` });
+        document.body.append(a); a.click(); a.remove();
+      }
+      function verdict(ref) {
+        const n = (notes[ref] ||= {});
+        const ok = h('button', { type: 'button', 'data-v': 'ok', 'aria-pressed': String(n.v === 'ok') }, 'OK');
+        const ch = h('button', { type: 'button', 'data-v': 'change', 'aria-pressed': String(n.v === 'change') }, 'Needs change');
+        const set = (v) => { n.v = n.v === v ? '' : v; ok.setAttribute('aria-pressed', String(n.v === 'ok')); ch.setAttribute('aria-pressed', String(n.v === 'change')); saveNotes(); };
+        ok.addEventListener('click', () => set('ok')); ch.addEventListener('click', () => set('change'));
+        const ta = h('textarea', { rows: '1', placeholder: 'Correction or comment', 'aria-label': `Comment for ${ref}` }); ta.value = n.c || '';
+        ta.addEventListener('input', () => { n.c = ta.value; saveNotes(); });
+        return h('div', { class: 'verdict' }, h('div', { class: 'verdict__row' }, ok, ch), ta);
+      }
+      progress();
+      main.replaceChildren(h('div', { class: 'stack-lg' },
+        h('div', { class: 'stack', style: 'max-width:820px' },
+          h('div', { class: 'kicker' }, 'For subject experts'),
+          h('h1', {}, 'Review pack'),
+          h('p', { class: 'lead' }, 'Every number, rule and consequence in the simulation is listed here, one line each. All of them were written as illustrative placeholders by a non-expert and none is an industry standard. Mark each line OK or needing change. Your marks are saved in this browser; download them as a spreadsheet when you are done.')),
+        h('div', { class: 'tabs' }, SIMS.map(([sid, label]) => h('button', { type: 'button', 'aria-pressed': String(sid === id), onClick: () => show(sid) }, label)),
+          h('a', { class: 'btn btn--quiet', href: `./sims/${id}/` }, 'Play this simulation')),
+        h('div', { class: 'insight insight--warn' }, h('span', {}), h('div', {}, h('strong', {}, `${pack.title} · version ${pack.version} · ${pack.status}`), h('p', {}, pack.note))),
+        bar,
+        pack.sections.map((s) => h('section', { class: 'stack' }, h('h2', {}, s.title), s.intro ? h('p', {}, s.intro) : null,
+          h('div', { class: 'card card--flat', style: 'overflow-x:auto;padding:12px' }, h('table', { class: 'data' },
+            h('thead', {}, h('tr', {}, s.columns.map((c) => h('th', {}, c)))),
+            h('tbody', {}, s.rows.map((r) => h('tr', { 'data-ref': r.ref }, h('td', { class: 'ref' }, r.ref), r.cells.map((c) => h('td', {}, c)), h('td', {}, verdict(r.ref)))))))))));
+    }
+    show(current);
+  </script>
+</body>
+</html>

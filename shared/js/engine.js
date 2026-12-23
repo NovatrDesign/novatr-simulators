@@ -225,7 +225,8 @@ export function formatDelta(metric, delta) {
   const d = metric.decimals ?? 0;
   const n = Math.abs(delta).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
   const sign = delta > 0 ? '+' : delta < 0 ? '−' : '';
-  return `${sign}${metric.prefix || ''}${n}${unit(metric, delta)}`;
+  const suffix = metric.deltaSuffix !== undefined ? (Math.abs(delta) === 1 && metric.deltaSuffixOne !== undefined ? metric.deltaSuffixOne : metric.deltaSuffix) : unit(metric, delta);
+  return `${sign}${metric.prefix || ''}${n}${suffix}`;
 }
 
 // Is this change good, bad or neutral for the learner?

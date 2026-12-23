@@ -1,6 +1,6 @@
 // BIM coordination simulation: find clashes in a 3D model, resolve each, then see construction.
 import { newRun, choose, runEvents, closeRound, finish, formatValue } from '../../shared/js/engine.js';
-import { h, icon, mountShell, renderMetrics, effectChips, saveRun, loadRun, clearRun, loadScenario, showFatal, confirmDialog, toast, scrollTop } from '../../shared/js/ui.js';
+import { h, icon, mountShell, renderMetrics, effectChips, saveRun, loadRun, clearRun, loadScenario, showFatal, confirmDialog, toast, scrollTop, rich } from '../../shared/js/ui.js';
 import { renderReport } from '../../shared/js/report.js';
 import { buildElements, toEngineScenario, clashRegion, inside, isMissed } from './model.js';
 import { createViewer, webglAvailable } from './viewer.js';
@@ -25,6 +25,7 @@ function fresh() {
   return r;
 }
 const save = () => saveRun(scenario, run);
+const T = (text) => rich(text, raw.glossary);
 const clash = (id) => raw.clashes.find((c) => c.id === id);
 const isFound = (id) => run.extra.found.includes(id);
 const isResolved = (id) => Boolean(run.choices[id]);
@@ -53,7 +54,7 @@ function renderIntro() {
   shell.main.className = 'page page--narrow'; shell.main.style.cssText = '';
   shell.main.replaceChildren(h('div', { class: 'stack-lg' },
     h('div', { class: 'stack' }, h('div', { class: 'kicker' }, intro.kicker), h('h1', {}, raw.title), h('p', { class: 'lead' }, intro.lead)),
-    h('div', { class: 'card card--tint stack' }, h('h3', {}, intro.roleTitle), h('p', {}, intro.role)),
+    h('div', { class: 'card card--tint stack' }, h('h3', {}, intro.roleTitle), h('p', {}, T(intro.role))),
     h('div', { class: 'grid-3' }, intro.facts.map((f) => h('div', { class: 'card card--flat' }, h('div', { class: 'kicker' }, f.label), h('div', { class: 'result-tile__value' }, f.value), h('p', { class: 'muted' }, f.note)))),
     h('div', { class: 'card stack' }, h('h3', {}, 'How it works'), h('ol', { style: 'margin:0;padding-left:20px;color:var(--text-secondary)' }, intro.howItWorks.map((t) => h('li', { style: 'margin-top:6px' }, t)))),
     h('div', { class: 'row' },
@@ -186,13 +187,13 @@ function renderPanel() {
     detail = h('section', { class: 'card card--accent stack', id: 'clash-detail', 'data-clash': c.id },
       h('div', { class: 'row' }, h('span', { class: 'pill' }, c.type), h('span', { class: 'muted' }, levelsOf(c).map((l) => raw.levels.find((x) => x.id === l).label).join(' and '))),
       h('h3', {}, c.title),
-      h('p', {}, c.description),
+      h('p', {}, T(c.description)),
       h('p', { class: 'muted' }, `Between: ${names[0]}  and  ${names[1]}`),
       done
         ? h('div', { class: 'stack' },
           h('div', { class: 'status status--good' }, icon('check', 16), 'Decision made'),
           h('p', {}, h('strong', { style: 'color:var(--text-main)' }, entry.optionLabel)),
-          entry.text ? h('p', {}, entry.text) : null,
+          entry.text ? h('p', {}, T(entry.text)) : null,
           h('div', { class: 'effects' }, effectChips(scenario, entry.effects)),
           h('button', { class: 'btn btn--secondary btn--small', id: 'back', type: 'button', onClick: () => { selected = null; viewer?.highlight([]); viewer?.resetView(); renderPanel(); } }, 'Back to the whole model'))
         : h('div', {},
@@ -260,7 +261,7 @@ function renderSite() {
       h('p', { class: 'lead' }, events.length ? 'The installers work from the coordinated model. Here is what they ran into.' : 'The installers work from the coordinated model. Everything fits.')),
     events.map((e, i) => h('div', { class: `outcome outcome--${e.tone} reveal`, style: `animation-delay:${i * 90}ms`, 'data-event': e.id },
       h('div', { class: 'outcome__head' }, h('span', { class: `status status--${e.tone}` }, icon('alert', 16), e.tone === 'bad' ? 'Problem on site' : 'Side effect'), h('span', { class: 'outcome__title' }, e.title)),
-      h('p', {}, e.text),
+      h('p', {}, T(e.text)),
       e.because.length ? h('div', { class: 'outcome__because' }, e.because.map((b) => h('div', {}, isMissed(run.choices[b.decisionId]) ? 'Because this clash was ' : 'Because you chose: ', h('strong', {}, isMissed(run.choices[b.decisionId]) ? 'not found during the review' : b.optionLabel), e.because.length > 1 ? ` (${b.decisionTitle})` : ''))) : null,
       h('div', { class: 'effects' }, effectChips(scenario, e.effects)))),
     clean.length ? h('div', { class: 'outcome outcome--good' },

@@ -13,7 +13,7 @@
     { "id": "resolved", "label": "Clashes resolved", "short": "Resolved", "suffix": " of 8", "start": 0, "betterWhen": "higher", "min": 0, "max": 8, "scoring": { "full": 8, "zero": 2 }, "weight": 1 },
     { "id": "cost", "label": "Extra cost", "short": "Cost", "prefix": "₹ ", "suffix": " lakh", "decimals": 1, "start": 0, "betterWhen": "lower", "min": 0, "scoring": { "full": 2, "zero": 28 }, "weight": 1 },
     { "id": "time", "label": "Delay", "short": "Delay", "suffix": " days", "suffixOne": " day", "start": 0, "betterWhen": "lower", "min": 0, "scoring": { "full": 2, "zero": 28 }, "weight": 1 },
-    { "id": "quality", "label": "Design quality", "short": "Quality", "suffix": " / 100", "start": 80, "betterWhen": "higher", "min": 0, "max": 100, "scoring": { "full": 82, "zero": 55 }, "weight": 1 }
+    { "id": "quality", "label": "Design quality", "short": "Quality", "suffix": " / 100", "deltaSuffix": " points", "deltaSuffixOne": " point", "start": 80, "betterWhen": "higher", "min": 0, "max": 100, "scoring": { "full": 82, "zero": 55 }, "weight": 1 }
   ],
   "intro": {
     "kicker": "Simulation",
@@ -33,6 +33,17 @@
     ],
     "startLabel": "Open the model",
     "duration": "About 10 to 15 minutes"
+  },
+  "glossary": {
+    "HVAC": "Heating, ventilation and air conditioning.",
+    "chilled water pipe": "A pipe that carries cold water to cooling units around the building.",
+    "cable tray": "An open metal tray that carries electrical cables.",
+    "riser": "A pipe or duct that runs vertically between floors.",
+    "sleeve": "A short tube cast into concrete to leave a planned hole for a pipe.",
+    "fan coil unit": "A small unit above the ceiling that blows air over a cold or hot coil to cool or heat a room.",
+    "gravity": "Flow that relies on a steady downward slope, with no pump.",
+    "sprinkler main": "The larger sprinkler pipe that feeds the smaller branch pipes.",
+    "commissioning": "Testing and setting up the building's systems before handover."
   },
   "disciplines": [
     { "id": "structure", "label": "Structure", "colour": "#D0D5DD" },
@@ -196,6 +207,7 @@
     "metricsTitle": "What the clashes cost in the end",
     "causesTitle": "What happened during construction",
     "reviewTitle": "The clashes, one by one",
+    "reflection": "On a real project you would not be told how many clashes there are. How would you decide that a model is coordinated enough to build from?",
     "bands": [
       { "min": 85, "label": "A well-coordinated model", "text": "You found the clashes and fixed them on the drawings, where a fix costs a little design time. Very little was left to go wrong on site." },
       { "min": 60, "label": "Mostly coordinated", "text": "Most clashes were dealt with in the model. The ones that were missed, or resolved the hard way, are where the cost and delay came from." },

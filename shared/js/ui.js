@@ -159,3 +159,43 @@ export function scrollTop() {
   window.scrollTo({ top: 0, behavior: 'auto' });
   document.getElementById('main')?.focus({ preventScroll: true });
 }
+
+// ---------- Glossary ----------
+// A scenario can carry "glossary": { "float": "Spare time ...", ... }. rich() marks the first
+// use of each term in a piece of text, so the learner can hover or tab to it for a plain meaning.
+const glossaryCache = new WeakMap();
+export function rich(text, glossary) {
+  if (!text || !glossary || !Object.keys(glossary).length) return text;
+  let rx = glossaryCache.get(glossary);
+  if (!rx) {
+    const terms = Object.keys(glossary).sort((a, b) => b.length - a.length).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    rx = new RegExp(`(?<![\\w-])(${terms.join('|')})(?![\\w-])`, 'gi');
+    glossaryCache.set(glossary, rx);
+  }
+  const lookup = Object.fromEntries(Object.entries(glossary).map(([k, v]) => [k.toLowerCase(), v]));
+  const out = []; const seen = new Set(); let last = 0;
+  for (const m of text.matchAll(rx)) {
+    const key = m[1].toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(h('span', { class: 'term', tabindex: '0', 'data-def': lookup[key], 'aria-label': `${m[1]}: ${lookup[key]}` }, m[1]));
+    last = m.index + m[1].length;
+  }
+  if (!out.length) return text;
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+// ---------- Attempts (kept in the learner's own browser) ----------
+const attemptsKey = (id) => `novatr-sim-attempts:${id}`;
+export function loadAttempts(id) {
+  try { return JSON.parse(localStorage.getItem(attemptsKey(id)) || '[]'); } catch { return []; }
+}
+export function recordAttempt(id, finishedAt, score, band) {
+  const list = loadAttempts(id);
+  if (list.some((a) => a.finishedAt === finishedAt)) return list;
+  list.push({ finishedAt, score, band });
+  try { localStorage.setItem(attemptsKey(id), JSON.stringify(list.slice(-20))); } catch { /* private mode */ }
+  return list;
+}

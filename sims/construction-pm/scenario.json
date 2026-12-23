@@ -11,7 +11,7 @@
   "metrics": [
     { "id": "cost", "label": "Forecast cost", "short": "Cost", "prefix": "₹ ", "suffix": " lakh", "start": 1000, "plan": 1000, "betterWhen": "lower", "min": 0, "scoring": { "full": 1010, "zero": 1120 }, "weight": 1, "onPlanText": "On budget" },
     { "id": "time", "label": "Forecast duration", "short": "Time", "suffix": " weeks", "suffixOne": " week", "start": 48, "plan": 48, "betterWhen": "lower", "min": 0, "scoring": { "full": 48, "zero": 60 }, "weight": 1, "onPlanText": "On programme" },
-    { "id": "quality", "label": "Quality", "short": "Quality", "suffix": " / 100", "start": 75, "plan": 75, "betterWhen": "higher", "min": 0, "max": 100, "scoring": { "full": 85, "zero": 50 }, "weight": 1, "onPlanText": "At the expected level" }
+    { "id": "quality", "label": "Quality", "short": "Quality", "suffix": " / 100", "deltaSuffix": " points", "deltaSuffixOne": " point", "start": 75, "plan": 75, "betterWhen": "higher", "min": 0, "max": 100, "scoring": { "full": 85, "zero": 50 }, "weight": 1, "onPlanText": "At the expected level" }
   ],
   "intro": {
     "kicker": "Simulation",
@@ -31,6 +31,21 @@
     ],
     "startLabel": "Start the project",
     "duration": "About 10 to 15 minutes"
+  },
+  "glossary": {
+    "float": "Spare time an activity has before it delays the finish date.",
+    "critical path": "The chain of activities that sets the finish date. A delay to any of them delays the whole project.",
+    "risk register": "A list of what could go wrong, how likely and how serious it is, who owns it and what the back-up plan is.",
+    "long-lead items": "Things that take many weeks to make and deliver, so they must be ordered early.",
+    "formwork": "The temporary mould that holds wet concrete in shape until it is strong enough to support itself.",
+    "variation order": "A written, priced and signed instruction that changes the contract work.",
+    "variation": "A change to the contract work. It should be agreed in writing with its cost and time before work starts.",
+    "value engineering": "Finding a cheaper way to get the same required performance, with the client's approval.",
+    "crashing": "Shortening the schedule by adding people, equipment or hours. It costs money.",
+    "fast-tracking": "Shortening the schedule by overlapping activities that were planned one after the other. It adds risk of rework.",
+    "snagging": "Checking finished work for defects and fixing them before handover.",
+    "delay damages": "Money the contract lets the client deduct for each week the building is handed over late.",
+    "dewatering": "Pumping water out of an excavation to keep it dry."
   },
   "rounds": [
     {
@@ -315,6 +330,7 @@
   ],
   "report": {
     "kicker": "Project report · Riverbend Skills Centre",
+    "reflection": "Which one decision would you change first if you ran this project again, and what would it have cost you at the time you made it?",
     "bands": [
       { "min": 80, "label": "A well-managed project", "text": "You delivered close to budget and programme at good quality. You spent small, known amounts early to avoid large, uncertain costs later." },
       { "min": 60, "label": "Delivered, with some scars", "text": "The building is handed over and works, but a few decisions cost more than they saved. The sections below show which ones." },

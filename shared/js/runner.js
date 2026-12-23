@@ -1,7 +1,7 @@
 // Runs any round-based scenario: intro -> (decisions -> outcomes) per round -> report.
 // Used by the sample scenario and by the construction project manager simulation.
 import { newRun, choose, runEvents, closeRound, finish, visibleDecisions, optionLocked, test, formatValue } from './engine.js';
-import { h, icon, mountShell, renderMetrics, effectChips, saveRun, loadRun, clearRun, loadScenario, showFatal, confirmDialog, scrollTop, toast } from './ui.js';
+import { h, icon, mountShell, renderMetrics, effectChips, saveRun, loadRun, clearRun, loadScenario, showFatal, confirmDialog, scrollTop, toast, rich } from './ui.js';
 import { renderReport } from './report.js';
 
 export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
@@ -12,6 +12,7 @@ export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
   let pending = {}; // choices picked on screen but not yet confirmed
   const shell = mountShell(scenario, { onRestart: restart });
   const { main, metricsHost } = shell;
+  const T = (text) => rich(text, scenario.glossary);
 
   async function restart() {
     if (run.stage !== 'intro' && run.stage !== 'report') {
@@ -40,7 +41,7 @@ export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
         h('div', { class: 'kicker' }, intro.kicker || 'Simulation'),
         h('h1', {}, scenario.title),
         h('p', { class: 'lead' }, intro.lead || '')),
-      intro.role ? h('div', { class: 'card card--tint stack' }, h('h3', {}, intro.roleTitle || 'Your role'), h('p', {}, intro.role)) : null,
+      intro.role ? h('div', { class: 'card card--tint stack' }, h('h3', {}, intro.roleTitle || 'Your role'), h('p', {}, T(intro.role))) : null,
       intro.facts ? h('div', { class: 'grid-3' }, intro.facts.map((f) => h('div', { class: 'card card--flat' }, h('div', { class: 'kicker' }, f.label), h('div', { class: 'result-tile__value' }, f.value), f.note ? h('p', { class: 'muted' }, f.note) : null))) : null,
       intro.howItWorks ? h('div', { class: 'card stack' }, h('h3', {}, 'How it works'), h('ol', { style: 'margin:0;padding-left:20px;color:var(--text-secondary)' }, intro.howItWorks.map((t) => h('li', { style: 'margin-top:6px' }, t)))) : null,
       h('div', { class: 'row' },
@@ -74,14 +75,14 @@ export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
     const cards = decisions.map((d, i) => h('section', { class: 'card decision', 'data-decision': d.id },
       h('div', { class: 'decision__head' }, d.category ? h('span', { class: 'pill' }, d.category) : null, h('span', { class: 'muted' }, `Decision ${i + 1} of ${decisions.length}`)),
       h('h3', {}, d.title),
-      d.context ? h('p', { class: 'decision__context' }, d.context) : null,
+      d.context ? h('p', { class: 'decision__context' }, T(d.context)) : null,
       h('fieldset', { class: 'options' }, h('legend', { class: 'visually-hidden' }, d.title),
         d.options.map((o) => {
           const locked = optionLocked(o, run);
           return h('label', { class: `option${locked ? ' option--locked' : ''}`, 'data-option': o.id },
             h('input', { type: 'radio', name: d.id, value: o.id, disabled: locked, checked: pending[d.id] === o.id, onChange: () => { pending[d.id] = o.id; refresh(); } }),
             h('div', { class: 'option__label' }, o.label),
-            o.detail ? h('div', { class: 'option__detail' }, o.detail) : null,
+            o.detail ? h('div', { class: 'option__detail' }, T(o.detail)) : null,
             locked ? h('div', { class: 'option__detail' }, icon('lock', 12), ' ', o.lockedReason || 'Not available because of an earlier choice.') : null,
             o.shows ? h('div', { class: 'option__effects' }, o.shows.map((t) => h('span', { class: 'chip' }, t))) : null);
         }))));
@@ -92,8 +93,8 @@ export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
       h('div', { class: 'stack' },
         h('div', { class: 'kicker' }, r.period || `${scenario.roundWord || 'Round'} ${run.roundIndex + 1} of ${scenario.rounds.length}`),
         h('h2', {}, r.title),
-        h('p', { class: 'lead' }, r.brief || ''),
-        notes.map((n) => h('div', { class: 'insight insight--warn' }, icon('info', 22), h('div', {}, h('strong', {}, n.title || 'Carried over from earlier'), h('p', {}, n.text))))),
+        h('p', { class: 'lead' }, T(r.brief || '')),
+        notes.map((n) => h('div', { class: 'insight insight--warn' }, icon('info', 22), h('div', {}, h('strong', {}, n.title || 'Carried over from earlier'), h('p', {}, T(n.text)))))),
       ...cards,
       h('div', { class: 'actionbar' }, status, confirmBtn)));
     refresh();
@@ -132,12 +133,12 @@ export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
       decisions.length ? h('section', { class: 'stack' }, h('h3', {}, 'Your decisions'),
         decisions.map((d, i) => h('div', { class: 'outcome reveal', style: `animation-delay:${i * 80}ms` },
           h('div', { class: 'outcome__head' }, d.category ? h('span', { class: 'pill' }, d.category) : null, h('span', { class: 'outcome__title' }, d.optionLabel)),
-          d.text ? h('p', {}, d.text) : null,
+          d.text ? h('p', {}, T(d.text)) : null,
           h('div', { class: 'effects' }, Object.keys(d.effects).length ? effectChips(scenario, d.effects) : h('span', { class: 'chip' }, 'No immediate change'))))) : null,
       events.length ? h('section', { class: 'stack' }, h('h3', {}, 'Events on the project'),
         events.map((e, i) => h('div', { class: `outcome outcome--${e.tone} reveal`, 'data-event': e.id, style: `animation-delay:${(decisions.length + i) * 80}ms` },
           h('div', { class: 'outcome__head' }, h('span', { class: `status status--${e.tone}` }, icon(e.tone === 'good' ? 'check' : e.tone === 'bad' || e.tone === 'warn' ? 'alert' : 'info', 16), e.tone === 'good' ? 'Went well' : e.tone === 'bad' ? 'Problem' : e.tone === 'warn' ? 'Watch out' : 'News'), h('span', { class: 'outcome__title' }, e.title)),
-          h('p', {}, e.text),
+          h('p', {}, T(e.text)),
           e.because.length ? h('div', { class: 'outcome__because' }, e.because.map((c, j) => h('div', {}, j === 0 ? 'Because earlier you chose: ' : 'and: ', h('strong', {}, c.optionLabel), ` (${c.roundTitle})`))) : null,
           h('div', { class: 'effects' }, effectChips(scenario, e.effects))))) : null,
       h('section', { class: 'card card--tint stack' }, h('h4', {}, `Net change in this ${(scenario.roundWord || 'round').toLowerCase()}`),

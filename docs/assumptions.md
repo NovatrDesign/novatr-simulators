@@ -1,0 +1,47 @@
+# Assumptions and open questions
+
+Vignesh asked for the build to go ahead without stopping for answers. Everything below is something that was **assumed in order to keep going**. Each one is easy to change. Nothing here has been approved.
+
+## Decisions waiting for Vignesh
+
+| # | Question | What was assumed for now | Where to change it |
+| --- | --- | --- | --- |
+| 1 | Which programme does Simulation 1 support, and what are its learning outcomes? | Advanced Construction Management (with IIT Jammu). Outcomes proposed in `design-construction-pm.md`. | The design page and `sims/construction-pm/scenario.json` |
+| 2 | Which programme and module does Simulation 2 support? | A clash detection and coordination module in a BIM programme. | `design-bim-coordination.md`, `sims/bim-coordination/scenario.json` |
+| 3 | Which brand colour for each simulation? | Purple, the Brain's colour for combined content. | `"track"` in each scenario file: `ARCHI`, `MEP` or `CIVIL` |
+| 4 | Text sizes for a web page. The Brain only has slide and Read asset sizes. | A proposed laptop scale (body 16 px, smallest 13 px). | `shared/css/tokens.css`, marked PROPOSED |
+| 5 | "Error" colour. It is blank in the Brain. | Orange dark 600 (a Brain colour) stands in for it. | `shared/css/tokens.css`, marked PROPOSED |
+| 6 | Novatr logo. There is no logo file in the Brain. | No logo. The header shows the word "Novatr" in Figtree with a small accent square. | `mountShell` in `shared/js/ui.js` and `index.html` |
+| 7 | Catways (handwritten font). No font file or licence in the Brain. | The Brain's own fallback, Figtree Medium Italic (rule SD-033). | `--font-hand` in `shared/css/tokens.css` |
+| 8 | Who are the subject experts? | Not known. The review pack is written for any expert in the subject. | n/a |
+| 9 | Where will this be hosted for review? | Nowhere yet. Nothing has been published on GitHub Pages or Vercel. | See `hosting.md` |
+| 10 | Should results be sent to the learning platform? | The page announces the result when a run ends, so the platform can pick it up later. Nothing is sent anywhere today. | See `hosting.md` |
+
+## Brand rules used (from the Novatr Brain, read on 2026-12-23)
+- Figtree for all text; no third typeface (SD-030).
+- Gray, Purple, Rose, Teal, Orange dark, Success and Warning colour values exactly as in `brand/learning-content/tokens.json`.
+- Text is Gray 800 and Gray 600, never pure black (RA-009).
+- Radius: 120 for pills, 16 for cards, 12 for buttons, 8 for small items (SD-047).
+- No shadows (SD-051). Sentence case; capitals only on small labels (RA-011). British/Indian spelling (RA-013). No emoji (RA-022).
+- Success means correct, Warning means "think about this" (RA-015).
+- Contrast of at least 4.5:1 for body text (SD-178). Because of this, small muted text uses Gray 500 instead of Gray 400, and Teal fills step one shade darker.
+
+These rules were written for slides and Read assets. Applying them to a web page is a judgement that Vignesh should confirm. If it is right, a "simulators" or "web" playbook could be added to the Brain.
+
+## Content assumptions (for subject experts)
+- The projects, buildings, people and suppliers are made up.
+- Every figure (costs, weeks, days, quality points, sizes) is an illustrative placeholder. None is taken from a code, standard, rate book or real project.
+- Every consequence ("if you do X, Y happens") is a plausible teaching simplification, not a rule of the industry.
+- The "who should move" guidance in Simulation 2 (services before structure, small before large, gravity pipes keep their slope, planned sleeves through beams) is general teaching guidance that needs an expert's wording.
+- Currency is Indian rupees in lakh. Weeks and days are working estimates.
+- No Autodesk sample models or other third-party model files are used. The 3D building is generated from numbers in the data file.
+
+The full line-by-line list is in `review-pack.md` (212 lines).
+
+## Third-party items in the repo (all free)
+| Item | Licence | Why |
+| --- | --- | --- |
+| Figtree font files (`shared/fonts/`) | SIL Open Font License 1.1 | The brand typeface, stored locally so no outside service is called |
+| three.js (`shared/vendor/three/`) | MIT | Draws the 3D model in Simulation 2 |
+
+No other libraries are used. Nothing is loaded from the internet when a simulation runs.

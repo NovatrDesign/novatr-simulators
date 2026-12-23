@@ -1,6 +1,6 @@
 // The end-of-run feedback screen, shared by every simulator.
 import { score, insights, result, formatValue, formatDelta, isBetter, findDecision, deltaTone } from './engine.js';
-import { h, icon, toneIcon, effectChips } from './ui.js';
+import { h, icon, toneIcon, effectChips, rich, recordAttempt } from './ui.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function s(tag, attrs = {}, ...children) {
@@ -107,6 +107,8 @@ export function renderReport(main, scenario, run, { onRestart, extraSections = [
   const decisions = run.log.filter((e) => e.type === 'decision');
   const tips = insights(scenario, run);
   const report = scenario.report || {};
+  const T = (text) => rich(text, scenario.glossary);
+  const attempts = run.finishedAt ? recordAttempt(scenario.id, run.finishedAt, scores.overall, scores.band?.label) : [];
 
   const hero = h('section', { class: 'card card--accent' },
     h('div', { class: 'score-hero' }, scoreRing(scores.overall),
@@ -114,6 +116,7 @@ export function renderReport(main, scenario, run, { onRestart, extraSections = [
         h('div', { class: 'kicker' }, report.kicker || 'Your report'),
         h('h1', {}, scores.band ? scores.band.label : 'Run complete'),
         h('p', { class: 'lead' }, scores.band ? scores.band.text : ''),
+        attempts.length > 1 ? h('div', { class: 'attempts muted' }, 'Your attempts so far:', attempts.map((a, i) => h('span', { class: 'chip', title: a.band || '' }, `${i + 1}: ${a.score}`))) : null,
         h('div', { class: 'row no-print' },
           h('button', { class: 'btn', type: 'button', onClick: onRestart }, icon('restart', 16), 'Play again'),
           h('button', { class: 'btn btn--secondary', type: 'button', onClick: () => window.print() }, 'Print or save as PDF'),
@@ -128,14 +131,14 @@ export function renderReport(main, scenario, run, { onRestart, extraSections = [
     h('h2', {}, report.causesTitle || 'What your choices caused'),
     events.length ? events.map((e) => h('div', { class: `outcome outcome--${e.tone}` },
       h('div', { class: 'outcome__head' }, h('span', { class: 'pill pill--neutral' }, e.roundTitle), h('span', { class: 'outcome__title' }, e.title)),
-      h('p', {}, e.text),
+      h('p', {}, T(e.text)),
       e.because.length ? h('div', { class: 'outcome__because' }, e.because.map((c, i) => h('div', {}, i === 0 ? 'Because earlier you chose: ' : 'and: ', h('strong', {}, c.optionLabel), ` (${c.decisionTitle})`))) : null,
       h('div', { class: 'effects' }, effectChips(scenario, e.effects))))
       : h('p', {}, 'No events were triggered in this run.'));
 
   const tipsSection = tips.length ? h('section', { class: 'stack' },
     h('h2', {}, report.insightsTitle || 'What to take away'),
-    tips.map((t) => h('div', { class: `insight insight--${t.tone || 'neutral'}` }, toneIcon(t.tone || 'neutral', 22), h('div', {}, h('strong', {}, t.title), h('p', {}, t.text))))) : null;
+    tips.map((t) => h('div', { class: `insight insight--${t.tone || 'neutral'}` }, toneIcon(t.tone || 'neutral', 22), h('div', {}, h('strong', {}, t.title), h('p', {}, T(t.text)))))) : null;
 
   const review = decisions.length ? h('section', { class: 'stack' },
     h('h2', {}, report.reviewTitle || 'Your decisions, one by one'),
@@ -146,14 +149,18 @@ export function renderReport(main, scenario, run, { onRestart, extraSections = [
         h('div', { class: 'row' }, d.category ? h('span', { class: 'pill' }, d.category) : null, h('span', { class: 'muted' }, d.roundTitle)),
         h('h4', {}, d.title),
         h('p', {}, 'You chose: ', h('strong', { style: 'color:var(--text-main)' }, d.optionLabel)),
-        d.feedback ? h('p', {}, d.feedback) : null,
+        d.feedback ? h('p', {}, T(d.feedback)) : null,
         h('div', { class: 'effects' }, effectChips(scenario, d.effects)),
         others.length ? h('details', {}, h('summary', {}, 'See the other options'),
           h('div', { class: 'stack' }, others.map((o) => h('div', {}, h('strong', {}, o.label), o.feedback ? h('p', {}, o.feedback) : null)))) : null);
     }))) : null;
 
+  const reflect = report.reflection ? h('section', { class: 'sticky stack' },
+    h('div', { class: 'kicker', style: 'color:var(--gray-700)' }, 'Food for thought'),
+    h('p', { class: 'hand' }, report.reflection)) : null;
+
   main.className = 'page';
-  main.replaceChildren(h('div', { class: 'stack-lg' }, hero, tiles, ...extraSections, causes, tipsSection, review,
+  main.replaceChildren(h('div', { class: 'stack-lg' }, hero, tiles, ...extraSections, causes, tipsSection, reflect, review,
     h('p', { class: 'sme-note' }, 'Draft content. Every number, rule and consequence in this simulation is illustrative and needs review by a subject expert before learners see it.')));
 
   // Tell a host page (for example the learning platform) that the run is complete.
