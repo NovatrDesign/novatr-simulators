@@ -1,0 +1,341 @@
+{
+  "id": "construction-pm",
+  "version": "0.1",
+  "title": "Construction project manager",
+  "reviewStatus": "needs SME review",
+  "purpose": "Learners run a building project over six stages and see how planning, procurement, resource and risk decisions shape cost, time and quality.",
+  "assumedProgramme": "ASSUMPTION: Advanced Construction Management (with IIT Jammu). Not yet confirmed by Vignesh.",
+  "smeNote": "The project, every figure and every consequence below were written as illustrative placeholders by a non-expert. None is an industry standard. A subject expert must check all of them.",
+  "track": "ARCHI",
+  "roundWord": "Stage",
+  "metrics": [
+    { "id": "cost", "label": "Forecast cost", "short": "Cost", "prefix": "₹ ", "suffix": " lakh", "start": 1000, "plan": 1000, "betterWhen": "lower", "min": 0, "scoring": { "full": 1010, "zero": 1120 }, "weight": 1, "onPlanText": "On budget" },
+    { "id": "time", "label": "Forecast duration", "short": "Time", "suffix": " weeks", "suffixOne": " week", "start": 48, "plan": 48, "betterWhen": "lower", "min": 0, "scoring": { "full": 48, "zero": 60 }, "weight": 1, "onPlanText": "On programme" },
+    { "id": "quality", "label": "Quality", "short": "Quality", "suffix": " / 100", "start": 75, "plan": 75, "betterWhen": "higher", "min": 0, "max": 100, "scoring": { "full": 85, "zero": 50 }, "weight": 1, "onPlanText": "At the expected level" }
+  ],
+  "intro": {
+    "kicker": "Simulation",
+    "lead": "Run the construction of a three-storey training centre from the first week to handover. Your early decisions will come back later.",
+    "roleTitle": "Your role",
+    "role": "You are the project manager for the contractor building the Riverbend Skills Centre, a made-up three-storey concrete-framed building. The client wants it open in 48 weeks. You decide how the work is planned, bought, staffed and protected against risk.",
+    "facts": [
+      { "label": "Budget", "value": "₹ 1,000 lakh", "note": "₹ 10 crore, illustrative" },
+      { "label": "Programme", "value": "48 weeks", "note": "Start on site to handover" },
+      { "label": "Stages", "value": "6", "note": "2 to 3 decisions in each" }
+    ],
+    "howItWorks": [
+      "Each stage gives you a short situation and two or three decisions.",
+      "Confirm your decisions to see what happens. Events such as rain, late deliveries and design changes play out differently depending on what you chose earlier.",
+      "The three numbers at the top show your forecast cost, duration and quality at all times.",
+      "At the end you get a report that links each result back to your choices."
+    ],
+    "startLabel": "Start the project",
+    "duration": "About 10 to 15 minutes"
+  },
+  "rounds": [
+    {
+      "id": "r1", "title": "Planning and mobilisation", "short": "Planning", "period": "Stage 1 of 6 · Weeks 0 to 6",
+      "brief": "The contract is signed and the site is yours. Before any work starts you set the programme, decide how to handle risk, and place the first big order.",
+      "decisions": [
+        {
+          "id": "schedule", "category": "Schedule", "title": "How do you build the baseline programme?",
+          "context": "The contract period is 48 weeks. Excavation and foundations will run into the monsoon.",
+          "options": [
+            { "id": "tight", "label": "Aggressive programme with no spare time", "detail": "Shows the client a 46-week finish. Every activity must go exactly to plan.", "effects": { "time": -2 }, "setFlags": ["sched.tight"], "result": "You issue a 46-week programme. The client is pleased. There is no spare time anywhere in it.", "feedback": "A programme with no float looks good on day one, but any delay to any activity now delays the whole project." },
+            { "id": "float", "label": "48 weeks with spare time on weather-exposed work", "detail": "Keeps the contract date and builds float into the activities most likely to slip.", "effects": {}, "setFlags": ["sched.float"], "result": "You issue a 48-week programme with float placed on excavation, foundations and the roof.", "feedback": "Placing float where delay is most likely lets the programme absorb a problem without moving the finish date." },
+            { "id": "long", "label": "Ask the client for 50 weeks", "detail": "Adds two weeks to every forecast, with float throughout.", "effects": { "time": 2 }, "setFlags": ["sched.float"], "result": "The client reluctantly accepts a 50-week forecast.", "feedback": "This is safe but gives away two weeks before anything has gone wrong. Targeted float protects the date at a lower price." }
+          ]
+        },
+        {
+          "id": "risk", "category": "Risk", "title": "How will you manage risk on this project?",
+          "context": "The team is experienced and keen to get started.",
+          "options": [
+            { "id": "register", "label": "Run a risk workshop and keep a risk register", "detail": "Costs about ₹ 3 lakh in staff time. The team lists risks, owners and back-up plans, and reviews them monthly.", "effects": { "cost": 3 }, "setFlags": ["risk.register"], "result": "The workshop lists 24 risks. Late steel, monsoon flooding and a labour shortage at festival time are near the top, each with an owner and a back-up plan.", "feedback": "A risk register does not stop events from happening. It means you have already decided what to do when they do, which gives you more options later." },
+            { "id": "experience", "label": "Rely on the team's experience", "detail": "No cost. Deal with problems as they come up.", "effects": {}, "result": "No formal risk planning is done. The team gets on with mobilisation.", "feedback": "Experience helps, but without a written plan nobody owns each risk and no back-up options are prepared in advance." }
+          ]
+        },
+        {
+          "id": "steel", "category": "Procurement", "title": "Who supplies the reinforcement steel?",
+          "context": "Steel is needed from week 12 and all structural work depends on it. Three quotes are on your desk.",
+          "options": [
+            { "id": "cheap", "label": "The lowest bidder, a supplier new to you", "detail": "Saves ₹ 8 lakh. They have not supplied a project of this size before.", "effects": { "cost": -8 }, "setFlags": ["steel.cheap"], "result": "You place the full order with the lowest bidder and book the saving.", "feedback": "Choosing on price alone for an item that everything depends on moved a large schedule risk onto the project in exchange for a small saving." },
+            { "id": "reliable", "label": "An established supplier with a delivery guarantee", "detail": "At the budgeted price. They have supplied your last three projects.", "effects": {}, "setFlags": ["steel.reliable"], "result": "You place the order at the budgeted price with agreed delivery dates.", "feedback": "For an item on the critical path, proven delivery matters more than the lowest price." },
+            { "id": "split", "label": "Split the order between two suppliers", "detail": "Costs ₹ 4 lakh more because each order is smaller.", "effects": { "cost": 4 }, "setFlags": ["steel.split"], "result": "You split the order 60/40 between the established supplier and the lowest bidder.", "feedback": "Splitting an order costs a little more but means one supplier's problem cannot stop the whole job." }
+          ]
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "r2", "title": "Excavation and foundations", "short": "Foundations", "period": "Stage 2 of 6 · Weeks 7 to 14",
+      "brief": "The site is cleared and excavation begins. The weather forecast shows the monsoon arriving within three weeks.",
+      "decisions": [
+        {
+          "id": "excavation", "category": "Resources", "title": "How do you resource the excavation?",
+          "context": "One excavator and crew are planned. The plant hire company can provide a second set.",
+          "options": [
+            { "id": "one", "label": "One excavator and crew, as planned", "detail": "No extra cost.", "effects": {}, "result": "Excavation proceeds at the planned rate.", "feedback": "Keeping to the plan is reasonable. It leaves the excavation open for longer as the monsoon approaches." },
+            { "id": "two", "label": "Add a second excavator and crew", "detail": "Costs ₹ 6 lakh. Should finish the dig a week earlier.", "effects": { "cost": 6, "time": -1 }, "setFlags": ["exc.fast"], "result": "With two machines the excavation finishes a week early.", "feedback": "Adding resources to an activity on the critical path bought time. This only works when the extra resource can actually work in parallel." }
+          ]
+        },
+        {
+          "id": "monsoon", "category": "Risk", "title": "How do you prepare for the monsoon?",
+          "context": "An open excavation can flood and its sides can slip.",
+          "options": [
+            { "id": "ready", "label": "Dewatering pumps on standby and slope protection", "detail": "Costs ₹ 5 lakh whether or not it rains heavily.", "effects": { "cost": 5 }, "setFlags": ["rain.ready"], "result": "Pumps are on site and the excavation sides are covered and drained.", "feedback": "You paid a known, small cost to limit an uncertain, larger one. That is the basic trade in risk mitigation." },
+            { "id": "wait", "label": "Deal with rain if it comes", "detail": "No cost now.", "effects": {}, "result": "No special preparations are made.", "feedback": "Accepting a risk is a valid choice when the impact is small. Here the impact of a flooded excavation was not small." }
+          ]
+        },
+        {
+          "id": "lift", "category": "Procurement", "title": "When do you order the lift and the air-conditioning plant?",
+          "context": "They are not needed on site until week 36. The manufacturer quotes 20 weeks for delivery. A supplier hints that prices may drop next quarter.",
+          "options": [
+            { "id": "now", "label": "Order now", "detail": "At the budgeted price, with delivery booked for week 34.", "effects": {}, "setFlags": ["lift.early"], "result": "The order is placed with delivery booked for week 34.", "feedback": "Long-lead items are ordered by counting back from the date they are needed, not when the work on site is about to start." },
+            { "id": "later", "label": "Wait a few months for a better price", "detail": "Could save about ₹ 5 lakh.", "effects": { "cost": -5 }, "setFlags": ["lift.late"], "result": "You hold the order and pencil in the saving.", "feedback": "The saving was real but small. Waiting used up the delivery time the item needed." }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "rain", "title": "Four days of heavy rain",
+          "variants": [
+            { "id": "ready-float", "when": { "all": ["rain.ready", "sched.float"] }, "tone": "good", "text": "The pumps keep the excavation dry and work restarts within a day. The spare time in your programme absorbs the lost days.", "because": ["monsoon", "schedule"], "effects": {} },
+            { "id": "ready", "when": "rain.ready", "tone": "warn", "text": "The pumps keep the excavation dry, but you lose working days and your programme has no spare time to absorb them.", "because": ["monsoon", "schedule"], "effects": { "time": 1 } },
+            { "id": "float", "when": "sched.float", "tone": "warn", "text": "The excavation floods. Pumps have to be hired at short notice and silt cleared out before work restarts. The spare time in your programme absorbs part of the delay.", "because": ["monsoon", "schedule"], "effects": { "cost": 8, "time": 1 } },
+            { "id": "none", "tone": "bad", "text": "The excavation floods and one side slips. Pumps are hired at short notice, the slipped soil is dug out again and the base is re-prepared. There is no spare time to absorb any of it.", "because": ["monsoon", "schedule"], "effects": { "cost": 14, "time": 3, "quality": -3 } }
+          ]
+        },
+        {
+          "id": "steel-news", "title": "News from the steel supplier",
+          "variants": [
+            { "id": "late", "when": "steel.cheap", "tone": "bad", "text": "Your new supplier has taken on more orders than its mill can roll. The first delivery will be three weeks late, and you have no other source.", "because": ["steel"], "setFlags": ["steel.late"], "effects": {} },
+            { "id": "partial", "when": "steel.split", "tone": "warn", "text": "The lowest bidder's deliveries are slipping. Your established supplier brings some of its deliveries forward, so only a few days are lost.", "because": ["steel"], "effects": { "time": 1 } },
+            { "id": "ontime", "tone": "good", "text": "The first reinforcement delivery arrives on the agreed date.", "because": ["steel"], "effects": {} }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3", "title": "Structure", "short": "Structure", "period": "Stage 3 of 6 · Weeks 15 to 26",
+      "brief": "Foundations are complete. Now the concrete frame goes up floor by floor. This is the longest stage and sets the pace for everything after it.",
+      "briefNotes": [
+        { "when": "steel.late", "title": "Carried over: steel is three weeks late", "text": "Columns cannot start without reinforcement. Your first decision is how to respond." }
+      ],
+      "decisions": [
+        {
+          "id": "steel-response", "showWhen": "steel.late", "category": "Procurement", "title": "The steel is three weeks late. What do you do?",
+          "context": "The crew and formwork are on site and waiting.",
+          "options": [
+            { "id": "wait", "label": "Wait for the delivery", "detail": "No extra purchase cost. The crew stands idle.", "effects": { "time": 3, "cost": 6 }, "result": "The structure starts three weeks late. You pay the idle crew and the site running costs for those weeks.", "feedback": "Waiting avoided a premium but the delay itself cost money: site staff, plant and idle labour are paid for every week." },
+            { "id": "stockist", "label": "Buy the first floors' steel from a local stockist", "detail": "A premium of about ₹ 10 lakh. About one week lost while it is arranged.", "effects": { "cost": 10, "time": 1 }, "result": "Steel from the stockist arrives within a week and the structure starts.", "feedback": "You paid a premium to recover time. The saving from the cheapest supplier has mostly gone." },
+            { "id": "backup", "label": "Call in the back-up supplier from your risk register", "detail": "A premium of ₹ 7 lakh. Almost no time lost.", "availableWhen": "risk.register", "lockedReason": "Not available: no risk register was prepared, so no back-up supplier was lined up.", "effects": { "cost": 7 }, "result": "The back-up supplier you approved in the risk workshop delivers within days.", "feedback": "The risk register had already named this risk and lined up a response, so you had a cheaper and faster option than everyone else." }
+          ]
+        },
+        {
+          "id": "formwork", "category": "Schedule", "title": "How do you run the floor slab cycle?",
+          "context": "With one set of formwork each floor takes about three weeks, because the formwork must stay in place until the concrete is strong enough.",
+          "options": [
+            { "id": "one", "label": "One set of formwork, normal cycle", "detail": "As planned. No extra cost.", "effects": {}, "result": "Floors are cast on the planned cycle.", "feedback": "The planned cycle protects quality. It does nothing to recover time if you are behind." },
+            { "id": "two", "label": "Hire a second set of formwork", "detail": "Costs ₹ 10 lakh. Work on the next floor can start while the last one gains strength. Saves about two weeks.", "effects": { "cost": 10, "time": -2 }, "setFlags": ["form.two"], "result": "With two sets, the crew moves up while the lower slab cures. The frame finishes two weeks sooner.", "feedback": "You shortened the schedule by adding resources, without shortening the time the concrete needs to gain strength." },
+            { "id": "early", "label": "Remove the formwork earlier than planned", "detail": "No cost. Saves about two weeks.", "effects": { "time": -2 }, "setFlags": ["form.early"], "result": "The formwork is struck early on each floor and the frame finishes two weeks sooner.", "feedback": "This saved time by cutting into the period the concrete needs to gain strength. That is a quality risk, not a free saving." }
+          ]
+        },
+        {
+          "id": "qa", "category": "Quality", "title": "How is the concrete checked?",
+          "context": "Concrete strength is confirmed by testing sample cubes from each pour.",
+          "options": [
+            { "id": "strong", "label": "Independent testing and a signed checklist before each pour", "detail": "Costs ₹ 3 lakh.", "effects": { "cost": 3, "quality": 4 }, "setFlags": ["qa.strong"], "result": "An independent lab tests every pour and nothing is cast without a signed checklist.", "feedback": "Independent checks cost little compared with the cost of finding a structural problem after it is built over." },
+            { "id": "weak", "label": "The concrete subcontractor checks its own work", "detail": "No extra cost.", "effects": {}, "setFlags": ["qa.weak"], "result": "The subcontractor files its own test results.", "feedback": "When the same party does the work and checks it, problems tend to be found late or not at all." }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "early-strength", "title": "Test results on the first slab", "when": "form.early",
+          "variants": [
+            { "id": "caught", "when": "qa.strong", "tone": "warn", "text": "The independent lab reports that the first slab had not reached the required strength when its formwork was removed. You stop early removal at once and add temporary props. A week of the time you gained is lost and the first slab needs minor repairs, but serious damage is avoided.", "because": ["qa", "formwork"], "setFlags": ["form.caught"], "effects": { "time": 1, "cost": 2, "quality": -2 } },
+            { "id": "missed", "tone": "neutral", "text": "The subcontractor's own results are filed without comment. Work continues at the faster pace.", "because": ["qa", "formwork"], "effects": {} }
+          ]
+        },
+        {
+          "id": "change-request", "title": "The client asks for a change",
+          "variants": [
+            { "id": "asked", "tone": "neutral", "text": "The client wants to turn two second-floor classrooms into a computer lab. That means extra floor boxes, more cooling and a heavier floor load in one bay. They ask you to \"just get on with it\".", "effects": {} }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4", "title": "Envelope and services", "short": "Envelope", "period": "Stage 4 of 6 · Weeks 27 to 36",
+      "brief": "The frame is up. External walls, windows and the roof go on while ducts, pipes and cables are installed inside. Several trades now share the same spaces.",
+      "decisions": [
+        {
+          "id": "change", "category": "Budget", "title": "How do you handle the computer lab change?",
+          "context": "Your estimate is ₹ 12 lakh of extra work and about a week.",
+          "options": [
+            { "id": "informal", "label": "Start the work now and agree the cost later", "detail": "Keeps the client happy and avoids waiting.", "effects": { "cost": 12, "time": 1 }, "setFlags": ["change.informal"], "result": "Work starts on a verbal instruction. You carry the ₹ 12 lakh for now and expect to recover it.", "feedback": "Doing changed work without a written instruction and agreed price puts the whole cost at your risk." },
+            { "id": "formal", "label": "Price it, get a signed variation, then start", "detail": "Takes about a week of paperwork before work starts.", "effects": { "time": 1 }, "setFlags": ["change.formal"], "result": "The client signs a variation order for ₹ 12 lakh and one extra week before any work starts. The budget and the contract date move with it.", "feedback": "Formal change control took a little time, but the client paid for the change and the agreed finish date moved with it." },
+            { "id": "refuse", "label": "Tell the client it is too late for changes", "detail": "Protects the programme.", "effects": { "quality": -4 }, "setFlags": ["change.refused"], "result": "The client accepts the answer but is unhappy. The building will open without the lab they need.", "feedback": "Refusing protected time and cost, but the building no longer does what the client needs. A managed change is usually better than no change." }
+          ]
+        },
+        {
+          "id": "labour", "category": "Resources", "title": "The festival season is four weeks away. What is your labour plan?",
+          "context": "Many workers travel home for the festival and some do not return to the same site.",
+          "options": [
+            { "id": "retain", "label": "Pay a return bonus and arrange travel", "detail": "Costs ₹ 6 lakh.", "effects": { "cost": 6 }, "setFlags": ["labour.retained"], "result": "Workers are told of a bonus for returning on the agreed date, and return travel is booked.", "feedback": "You spent money to keep a trained crew. Replacing skilled workers mid-project costs both time and quality." },
+            { "id": "resequence", "label": "Re-plan the work around a smaller crew", "detail": "No cost. Accept about one week of slower progress.", "effects": { "time": 1 }, "setFlags": ["labour.planned"], "result": "Labour-heavy work is moved to before and after the festival. Progress slows for a week, as planned.", "feedback": "You accepted a small, planned delay instead of an unplanned larger one." },
+            { "id": "nothing", "label": "Carry on as normal", "detail": "No cost. Most workers will probably come back.", "effects": {}, "result": "No special arrangements are made.", "feedback": "A shortage that happens every year at the same time is a predictable risk. It needed a plan." }
+          ]
+        },
+        {
+          "id": "coordination", "category": "Risk", "title": "Ducts, pipes and cable trays must all fit above the ceilings. How do you coordinate them?",
+          "context": "Each services subcontractor has its own drawings.",
+          "options": [
+            { "id": "model", "label": "Hold a coordination workshop on a combined model before installation", "detail": "Costs ₹ 4 lakh in design time.", "effects": { "cost": 4 }, "setFlags": ["mep.coord"], "result": "The combined model shows eleven places where services hit each other or the structure. All are fixed on the drawings before installation starts.", "feedback": "Finding clashes on a model costs a design hour. Finding them on site costs materials, labour and days." },
+            { "id": "site", "label": "Let the trades sort it out on site", "detail": "No cost now. The first trade in gets the space.", "effects": {}, "setFlags": ["mep.site"], "result": "Each trade installs from its own drawings.", "feedback": "Without coordination, whichever trade installs first takes the space and the others must work around it or take it down." }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "slab-cracks", "title": "Cracks in the floor slabs", "when": { "all": ["form.early", { "not": "form.caught" }] },
+          "variants": [
+            { "id": "cracks", "tone": "bad", "text": "Cracks and visible sagging appear in two slabs where the formwork was removed early. The structural engineer orders an investigation and strengthening work before any finishes can go on.", "because": ["formwork", "qa"], "effects": { "cost": 18, "time": 3, "quality": -8 } }
+          ]
+        },
+        {
+          "id": "festival", "title": "After the festival",
+          "variants": [
+            { "id": "retained", "when": "labour.retained", "tone": "good", "text": "Almost the whole crew is back on the agreed date and work picks up where it stopped.", "because": ["labour"], "effects": {} },
+            { "id": "planned", "when": "labour.planned", "tone": "good", "text": "A third of the crew returns late, as you expected. The re-planned sequence means nothing critical was waiting for them.", "because": ["labour"], "effects": {} },
+            { "id": "short", "tone": "bad", "text": "A third of the crew does not return. Replacements are hired at higher rates and need time to learn the job. Blockwork has to be redone in places.", "because": ["labour"], "effects": { "cost": 5, "time": 2, "quality": -2 } }
+          ]
+        },
+        {
+          "id": "clash", "title": "Services installation above the ceilings",
+          "variants": [
+            { "id": "clean", "when": "mep.coord", "tone": "good", "text": "Ducts, pipes and trays go in as drawn. The trades do not get in each other's way.", "because": ["coordination"], "effects": {} },
+            { "id": "clashes", "tone": "bad", "text": "The main duct is installed first and blocks the route of the sprinkler pipes and a cable tray. At one point the duct does not fit under a beam at all. Sections are taken down and re-made, and the ceiling has to be lowered in the corridor.", "because": ["coordination"], "effects": { "cost": 14, "time": 2, "quality": -3 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5", "title": "Finishes", "short": "Finishes", "period": "Stage 5 of 6 · Weeks 37 to 44",
+      "brief": "The building is weathertight. Plaster, floors, ceilings, doors and fittings go in. Check your forecast cost and duration above against the plan before you decide.",
+      "decisions": [
+        {
+          "id": "recovery", "category": "Schedule", "title": "How do you manage the remaining programme?",
+          "context": "The plan is 48 weeks. Compare it with your forecast duration at the top of the page.",
+          "options": [
+            { "id": "hold", "label": "Hold the current pace", "detail": "No extra cost. The forecast stays where it is.", "effects": {}, "result": "Work continues in the planned sequence.", "feedback": "If you are on programme this is the right call. If you are behind, holding the pace accepts the delay and whatever it costs." },
+            { "id": "overtime", "label": "Add a second finishing crew and work overtime", "detail": "Costs ₹ 9 lakh. Should recover about two weeks.", "effects": { "cost": 9, "time": -2, "quality": -2 }, "setFlags": ["recover.crash"], "result": "Two crews work extended hours. Two weeks are recovered. Supervisors report more minor defects from tired workers.", "feedback": "Adding resources to shorten the schedule is called crashing. It always costs money, and long hours tend to cost some quality too." },
+            { "id": "fasttrack", "label": "Start ceilings and floor finishes before the services are tested", "detail": "No extra cost. Should recover about three weeks by overlapping activities.", "effects": { "time": -3 }, "setFlags": ["recover.fasttrack"], "result": "Ceilings are closed and floors laid while pressure testing of the pipework is still to come.", "feedback": "Overlapping activities that were planned in sequence is called fast-tracking. It costs nothing up front, but it adds the risk of rework if the earlier activity fails." }
+          ]
+        },
+        {
+          "id": "ve", "category": "Budget", "title": "The floor finish is the most expensive item left. Do you look for a saving?",
+          "context": "The specification names a particular vitrified tile. A similar-looking tile is available for less.",
+          "options": [
+            { "id": "keep", "label": "Keep the specified tile", "detail": "No saving.", "effects": {}, "result": "The specified tile is ordered.", "feedback": "Keeping to the specification is always acceptable. An approved alternative could have saved money without risk." },
+            { "id": "approved", "label": "Propose an equivalent tile and wait for the client's approval", "detail": "Saves about ₹ 5 lakh if approved. Samples and test certificates go to the client.", "effects": { "cost": -5 }, "setFlags": ["ve.approved"], "result": "The client's architect checks the samples and certificates and approves the alternative in writing.", "feedback": "A saving that keeps the required performance and is approved by the client is value engineering. The approval is what makes it safe." },
+            { "id": "unapproved", "label": "Switch to the cheaper tile without asking", "detail": "Saves about ₹ 10 lakh. Most people would not notice the difference.", "effects": { "cost": -10 }, "setFlags": ["ve.unapproved"], "result": "The cheaper tile is ordered and laid.", "feedback": "Changing a specified material without approval is not value engineering. It is a breach of the contract that someone will notice at handover." }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "lift-delivery", "title": "Lift and air-conditioning plant",
+          "variants": [
+            { "id": "ontime", "when": "lift.early", "tone": "good", "text": "The lift and the plant arrive in week 34 as booked and are installed in sequence with the finishes.", "because": ["lift"], "effects": {} },
+            { "id": "late", "tone": "bad", "text": "You placed the order months later, and the manufacturer's delivery time has not changed. The lift and plant arrive four weeks after they were needed. Finished areas are reopened to get them in, and the site stays open longer.", "because": ["lift"], "effects": { "cost": 8, "time": 3 } }
+          ]
+        },
+        {
+          "id": "leak", "title": "Pressure test on the pipework", "when": "recover.fasttrack",
+          "variants": [
+            { "id": "leak-coord", "when": "mep.coord", "tone": "warn", "text": "A joint leaks during the pressure test above a finished ceiling. Because the pipework was coordinated and easy to reach, the damage is limited to one room.", "because": ["recovery", "coordination"], "effects": { "cost": 4, "time": 1, "quality": -2 } },
+            { "id": "leak", "tone": "bad", "text": "Two joints leak during the pressure test above finished ceilings. Ceilings come down and a floor finish is ruined. Much of the time you gained is lost again.", "because": ["recovery"], "effects": { "cost": 10, "time": 2, "quality": -5 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r6", "title": "Testing and handover", "short": "Handover", "period": "Stage 6 of 6 · The final weeks",
+      "brief": "The work is nearly complete. What remains is checking, fixing defects (snagging), and handing the building to the client.",
+      "decisions": [
+        {
+          "id": "snagging", "category": "Quality", "title": "How do you prepare for the client's inspection?",
+          "options": [
+            { "id": "thorough", "label": "Inspect every room with the trades first and fix what you find", "detail": "Takes about one more week.", "effects": { "time": 1, "quality": 6 }, "setFlags": ["snag.thorough"], "result": "Your team lists 340 minor defects room by room and the trades clear them before the client arrives.", "feedback": "Finding your own defects first takes time but turns the client's inspection into a formality." },
+            { "id": "quick", "label": "Invite the client now and fix whatever they point out", "detail": "No extra time planned.", "effects": {}, "setFlags": ["snag.quick"], "result": "The client's inspection is booked for this week.", "feedback": "Letting the client find the defects saves a week on paper and costs it back, with interest, in re-inspections and lost confidence." }
+          ]
+        },
+        {
+          "id": "demob", "category": "Resources", "title": "When do you release the site team and subcontractors?",
+          "options": [
+            { "id": "keep", "label": "Keep a core team until the client signs off", "detail": "Costs ₹ 3 lakh.", "effects": { "cost": 3 }, "setFlags": ["demob.keep"], "result": "A supervisor and a small crew from each trade stay on site.", "feedback": "Keeping people who know the building until sign-off means defects are fixed in days." },
+            { "id": "early", "label": "Release everyone now to save cost", "detail": "Saves ₹ 4 lakh.", "effects": { "cost": -4 }, "setFlags": ["demob.early"], "result": "The trades leave for their next jobs.", "feedback": "Releasing the team early saves money only if nothing is left to fix." }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "inspection", "title": "The client's inspection",
+          "variants": [
+            { "id": "clean", "when": "snag.thorough", "tone": "good", "text": "The client's team finds a handful of minor items, all fixed the same day.", "because": ["snagging"], "effects": {} },
+            { "id": "snags-gone", "when": "demob.early", "tone": "bad", "text": "The client's team lists over 300 defects and refuses to take the building. The trades have already left, so getting them back takes weeks.", "because": ["snagging", "demob"], "effects": { "cost": 6, "time": 3, "quality": -4 } },
+            { "id": "snags", "tone": "bad", "text": "The client's team lists over 300 defects and refuses to take the building until they are fixed and re-inspected.", "because": ["snagging"], "effects": { "cost": 3, "time": 2, "quality": -4 } }
+          ]
+        },
+        {
+          "id": "tile-rejected", "title": "The floor tiles", "when": "ve.unapproved",
+          "variants": [
+            { "id": "rejected", "tone": "bad", "text": "The client's architect notices the tile is not the one specified and that nobody approved the change. The floors in the public areas are taken up and relaid with the specified tile, at your cost.", "because": ["ve"], "effects": { "cost": 22, "time": 2, "quality": -3 } }
+          ]
+        },
+        {
+          "id": "change-payment", "title": "Payment for the computer lab change",
+          "variants": [
+            { "id": "paid", "when": "change.formal", "tone": "good", "text": "The signed variation is included in the final account and the client pays the ₹ 12 lakh. Because the variation also gave one extra week, that week does not count as delay.", "because": ["change"], "effects": { "time": -1 } },
+            { "id": "disputed", "when": "change.informal", "tone": "bad", "text": "The client's finance team says there is no written instruction and no agreed price. After weeks of argument they pay half of the ₹ 12 lakh. Your commercial team's time on the dispute adds to the loss.", "because": ["change"], "effects": { "cost": -4 } },
+            { "id": "none", "tone": "neutral", "text": "There was no change to pay for. The client opens the building without the computer lab and is already asking another contractor to quote for it.", "because": ["change"], "effects": {} }
+          ]
+        },
+        {
+          "id": "damages", "title": "The completion date",
+          "variants": [
+            { "id": "very-late", "when": { "metric": "time", "gte": 54 }, "tone": "bad", "text": "The building is handed over six or more weeks late. The client applies the delay damages in the contract for every week, and the site running costs for the extra weeks come out of your margin.", "effects": { "cost": 30 } },
+            { "id": "late", "when": { "metric": "time", "gt": 48 }, "tone": "bad", "text": "The building is handed over late. The client applies the delay damages in the contract for each week of delay.", "effects": { "cost": 12 } },
+            { "id": "ontime", "tone": "good", "text": "The building is handed over within the contract period. No delay damages apply.", "effects": {} }
+          ]
+        }
+      ]
+    }
+  ],
+  "report": {
+    "kicker": "Project report · Riverbend Skills Centre",
+    "bands": [
+      { "min": 80, "label": "A well-managed project", "text": "You delivered close to budget and programme at good quality. You spent small, known amounts early to avoid large, uncertain costs later." },
+      { "min": 60, "label": "Delivered, with some scars", "text": "The building is handed over and works, but a few decisions cost more than they saved. The sections below show which ones." },
+      { "min": 35, "label": "A difficult project", "text": "The project finished late or over budget, or both. Most of the trouble traces back to a small number of early choices." },
+      { "min": 0, "label": "A project in trouble", "text": "Savings and shortcuts taken early came back as delay, rework and extra cost. Read the links between your choices and the events below, then try again." }
+    ],
+    "insights": [
+      { "when": "risk.register", "tone": "good", "title": "Risk planning gave you options", "text": "Because risks were listed with owners and back-up plans, you were ready for problems that catch other projects out." },
+      { "when": { "not": "risk.register" }, "tone": "warn", "title": "No risk plan meant fewer options", "text": "Without a risk register, back-up options were never prepared. When a predictable problem arrived you could only react." },
+      { "when": { "all": ["steel.cheap", "steel.late"] }, "tone": "bad", "title": "The cheapest supplier was not the cheapest choice", "text": "The saving on steel was smaller than the cost of the delay it caused. For critical items, weigh reliability with price." },
+      { "when": "lift.late", "tone": "bad", "title": "Long-lead items need early orders", "text": "The lift needed 20 weeks whatever the price. Waiting for a small saving used up that time." },
+      { "when": { "all": ["form.early", { "not": "form.caught" }] }, "tone": "bad", "title": "A schedule shortcut became a quality failure", "text": "Removing formwork early saved two weeks and then cost more than that in repairs. Time saved by cutting quality is borrowed, not saved." },
+      { "when": "form.caught", "tone": "good", "title": "Independent checks caught a problem early", "text": "Testing found the weak slab before any damage was done. The check cost far less than the repair would have." },
+      { "when": "form.two", "tone": "good", "title": "You bought time without risking quality", "text": "A second set of formwork shortened the frame by adding resources, not by cutting the curing time." },
+      { "when": "change.formal", "tone": "good", "title": "Change control protected the budget", "text": "A signed variation meant the client paid for their change and the finish date moved with it." },
+      { "when": "change.informal", "tone": "bad", "title": "Unwritten changes are unpaid changes", "text": "Starting changed work on a verbal instruction left you carrying cost you could not fully recover." },
+      { "when": "mep.coord", "tone": "good", "title": "Coordination before installation avoided rework", "text": "Clashes found on the model cost design time only. This is the main reason projects coordinate services before they build." },
+      { "when": "mep.site", "tone": "bad", "title": "Clashes found on site are the expensive kind", "text": "Leaving the trades to sort it out led to work being taken down and redone." },
+      { "when": "ve.unapproved", "tone": "bad", "title": "A saving without approval is a liability", "text": "Substituting a material without the client's approval led to the work being rejected and redone." },
+      { "when": "recover.fasttrack", "tone": "warn", "title": "Fast-tracking trades cost for risk", "text": "Overlapping finishes with testing saved time on paper and exposed finished work to damage when the test failed." },
+      { "when": "snag.thorough", "tone": "good", "title": "You found your own defects first", "text": "A week of internal inspection made the client's inspection short and protected the quality score." }
+    ]
+  }
+}

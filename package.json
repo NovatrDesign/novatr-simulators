@@ -1,0 +1,14 @@
+{
+  "name": "novatr-simulators",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based learning simulations for Novatr. Static site: no server, no login, no AI at run time.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node tools/validate.mjs",
+    "test": "node tools/validate.mjs && node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser/e2e.mjs",
+    "review-pack": "node tools/review-pack.mjs"
+  }
+}

@@ -1,0 +1,99 @@
+/*
+  Novatr brand tokens for the simulators.
+
+  Colour values, fonts and corner radii are copied from the Novatr Brain repo
+  (brand/learning-content/tokens.json, read on 2026-12-23). Do not change them here;
+  change them in the Brain and copy them across.
+
+  PROPOSED (not in the Brain, waiting for Vignesh to confirm):
+  - the web text sizes (--text-*): the Brain only has sizes for slides and Read assets
+  - --negative-*: the Brain's "Error" colour is blank, so Orange dark stands in for it
+  - the spacing steps (--space-*)
+*/
+
+@font-face { font-family: "Figtree"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/figtree-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/figtree-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-style: italic; font-display: swap; src: url("../fonts/figtree-latin-500-italic.woff2") format("woff2"); }
+
+:root {
+  /* Gray (Brain) */
+  --gray-25: #FCFCFD; --gray-50: #F9FAFB; --gray-100: #F2F4F7; --gray-200: #EAECF0;
+  --gray-300: #D0D5DD; --gray-400: #98A2B3; --gray-500: #667085; --gray-600: #475467;
+  --gray-700: #344054; --gray-800: #1D2939; --gray-900: #101828;
+
+  /* Purple (Brain): ARCHI and combined */
+  --purple-25: #FAFAFF; --purple-50: #F4F3FF; --purple-100: #EBE9FE; --purple-200: #D9D6FE;
+  --purple-300: #BDB4FE; --purple-400: #9B8AFB; --purple-500: #7A5AF8; --purple-600: #6938EF;
+  --purple-700: #5925DC; --purple-800: #4A1FB8;
+
+  /* Rose (Brain): MEP */
+  --rose-25: #FFF5F6; --rose-50: #FFF1F3; --rose-100: #FFE4E8; --rose-200: #FECDD6;
+  --rose-300: #FEA3B4; --rose-400: #FD6F8E; --rose-500: #F63D68; --rose-600: #E31B54;
+  --rose-700: #C01048; --rose-800: #A11043;
+
+  /* Teal (Brain): CIVIL */
+  --teal-25: #F6FEFC; --teal-50: #F0FDF9; --teal-100: #CCFBEF; --teal-200: #99F6E0;
+  --teal-300: #5FE9D0; --teal-400: #2ED3B7; --teal-500: #15B79E; --teal-600: #0E9384;
+  --teal-700: #107569; --teal-800: #125D56;
+
+  /* Orange dark (Brain) */
+  --orange-dark-50: #FFF4ED; --orange-dark-100: #FFE6D5; --orange-dark-200: #FFD6AE;
+  --orange-dark-300: #FF9C66; --orange-dark-400: #FF692E; --orange-dark-500: #FF4405;
+  --orange-dark-600: #E62E05; --orange-dark-700: #BC1B06;
+
+  /* Other Brain values */
+  --blue-600: #1570EF;
+  --indigo-500: #6172F3;
+  --warning-300: #FEC84B; --warning-400: #FDB022;
+  --success-100: #D1FADF; --success-500: #12B76A;
+
+  /* Meaning colours. Success and Warning follow the Brain (RA-015). */
+  --positive-bg: var(--success-100);
+  --positive-mark: var(--success-500);
+  --caution-bg: #FFF6E0;            /* PROPOSED tint of Warning 300 */
+  --caution-mark: var(--warning-400);
+  --negative-bg: var(--orange-dark-50);     /* PROPOSED stand-in for Error */
+  --negative-mark: var(--orange-dark-600);  /* PROPOSED stand-in for Error */
+
+  /* Text (Brain: never pure black) */
+  --text-main: var(--gray-800);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-500); /* Gray 400 fails contrast at small sizes on white, so 500 is used for small text */
+
+  /* Fonts (Brain SD-030, SD-033) */
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Figtree", system-ui, sans-serif; /* Catways fallback: Figtree Medium Italic */
+
+  /* Radius (Brain SD-047) */
+  --radius-pill: 120px; --radius-panel: 24px; --radius-card: 16px; --radius-control: 12px; --radius-small: 8px;
+
+  /* PROPOSED web type scale */
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem;
+  --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.375rem;
+
+  /* PROPOSED spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* Accent: Purple by default (the Brain's colour for combined content) */
+  --accent-25: var(--purple-25); --accent-50: var(--purple-50); --accent-100: var(--purple-100);
+  --accent-200: var(--purple-200); --accent-300: var(--purple-300); --accent-400: var(--purple-400);
+  --accent-500: var(--purple-500); --accent-600: var(--purple-600); --accent-700: var(--purple-700);
+  --accent-800: var(--purple-800);
+}
+
+[data-track="MEP"] {
+  --accent-25: var(--rose-25); --accent-50: var(--rose-50); --accent-100: var(--rose-100);
+  --accent-200: var(--rose-200); --accent-300: var(--rose-300); --accent-400: var(--rose-400);
+  --accent-500: var(--rose-500); --accent-600: var(--rose-600); --accent-700: var(--rose-700);
+  --accent-800: var(--rose-800);
+}
+[data-track="CIVIL"] {
+  --accent-25: var(--teal-25); --accent-50: var(--teal-50); --accent-100: var(--teal-100);
+  --accent-200: var(--teal-200); --accent-300: var(--teal-300); --accent-400: var(--teal-400);
+  --accent-500: var(--teal-600); --accent-600: var(--teal-700); --accent-700: var(--teal-800);
+  --accent-800: var(--teal-800);
+  /* Teal 500 with white text fails the 4.5:1 contrast rule (SD-154), so fills step one darker. */
+}

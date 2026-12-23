@@ -1,0 +1,90 @@
+{
+  "id": "sample",
+  "version": "0.1",
+  "title": "Sample: the site office move",
+  "reviewStatus": "needs SME review",
+  "purpose": "A tiny scenario that shows how the shared base works. It is not for learners.",
+  "track": "ARCHI",
+  "roundWord": "Round",
+  "metrics": [
+    { "id": "cost", "label": "Cost", "short": "Cost", "prefix": "₹ ", "suffix": " thousand", "start": 100, "plan": 100, "betterWhen": "lower", "min": 0, "scoring": { "full": 118, "zero": 150 }, "weight": 1 },
+    { "id": "time", "label": "Time", "short": "Time", "suffix": " days", "suffixOne": " day", "start": 10, "plan": 10, "betterWhen": "lower", "min": 0, "scoring": { "full": 11, "zero": 15 }, "weight": 1 }
+  ],
+  "intro": {
+    "kicker": "Sample scenario",
+    "lead": "You have ten days to move a site office across the plot. Two short rounds show how choices lead to consequences.",
+    "role": "You are the site coordinator. You decide how the move is planned and carried out.",
+    "facts": [
+      { "label": "Budget", "value": "₹ 100 thousand" },
+      { "label": "Time", "value": "10 days" },
+      { "label": "Rounds", "value": "2" }
+    ],
+    "howItWorks": ["Read the situation.", "Make each decision.", "See what happens, then read your report."],
+    "startLabel": "Start the sample",
+    "duration": "About 2 minutes"
+  },
+  "rounds": [
+    {
+      "id": "plan", "title": "Plan the move", "short": "Plan",
+      "brief": "The new location is ready. Decide how to protect the equipment and who does the move.",
+      "decisions": [
+        {
+          "id": "cover", "category": "Risk", "title": "Rain is possible this week. Do you hire covers?",
+          "options": [
+            { "id": "yes", "label": "Hire waterproof covers", "detail": "A small cost now.", "effects": { "cost": 5 }, "setFlags": ["covered"], "result": "Covers are delivered to site.", "feedback": "A small, certain cost removed a larger, uncertain one." },
+            { "id": "no", "label": "Do not hire covers", "detail": "No cost now.", "effects": {}, "result": "You save the hire cost.", "feedback": "This saves money only if the weather stays dry." }
+          ]
+        },
+        {
+          "id": "crew", "category": "Resources", "title": "Who carries out the move?",
+          "options": [
+            { "id": "own", "label": "Your own site team", "detail": "No extra cost, but they stop other work.", "effects": { "time": 2 }, "result": "The team stops other work for the move.", "feedback": "Using your own team looks free, but the lost working time is a real cost." },
+            { "id": "hire", "label": "A hired moving crew", "detail": "Costs more, and your team keeps working.", "effects": { "cost": 12 }, "setFlags": ["hired"], "result": "A crew is booked.", "feedback": "You paid to protect the schedule." }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "rain", "title": "Rain during the move",
+          "variants": [
+            { "when": "covered", "tone": "good", "text": "It rains for a day. The covers keep the equipment dry and the move carries on.", "because": ["cover"], "effects": {} },
+            { "tone": "bad", "text": "It rains for a day. Two computers and the drawings are damaged and must be replaced.", "because": ["cover"], "effects": { "cost": 20, "time": 1 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish", "title": "Finish and hand over", "short": "Finish",
+      "brief": "The office is in place. Decide how to check it before the team moves back in.",
+      "decisions": [
+        {
+          "id": "check", "category": "Quality", "title": "How do you check the new office?",
+          "options": [
+            { "id": "full", "label": "Test power, network and safety items", "detail": "Takes one more day.", "effects": { "time": 1 }, "setFlags": ["checked"], "result": "You find and fix a loose power connection.", "feedback": "Checking before handover found a problem while it was cheap to fix." },
+            { "id": "quick", "label": "A quick look round", "detail": "No extra time.", "effects": {}, "result": "Everything looks fine.", "feedback": "A quick look cannot find hidden problems." }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "power", "title": "First morning in the new office",
+          "variants": [
+            { "when": "checked", "tone": "good", "text": "Everything works on the first morning.", "because": ["check"], "effects": {} },
+            { "tone": "bad", "text": "The power trips and the team loses a morning while an electrician is called.", "because": ["check"], "effects": { "cost": 6, "time": 1 } }
+          ]
+        }
+      ]
+    }
+  ],
+  "report": {
+    "bands": [
+      { "min": 85, "label": "A well-run move", "text": "You kept cost and time close to plan." },
+      { "min": 65, "label": "The move got done", "text": "Some of your choices cost more than they saved." },
+      { "min": 0, "label": "A costly move", "text": "Small savings early on led to bigger costs later." }
+    ],
+    "insights": [
+      { "when": { "not": "covered" }, "tone": "bad", "title": "Saving on protection cost more in the end", "text": "The covers cost less than the damage the rain caused." },
+      { "when": { "all": ["covered", "checked"] }, "tone": "good", "title": "You paid a little to avoid a lot", "text": "Covers and checks were small costs that prevented bigger ones." }
+    ]
+  }
+}
