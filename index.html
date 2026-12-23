@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Novatr simulators</title>
+  <link rel="stylesheet" href="./shared/css/base.css">
+  <style>
+    .sim-card { display: flex; flex-direction: column; gap: var(--space-3); text-decoration: none; color: inherit; transition: border-color 0.12s; }
+    a.sim-card:hover { border-color: var(--accent-400); }
+    .sim-card .btn { align-self: flex-start; margin-top: auto; }
+    .sim-card ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: var(--text-sm); }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar__row">
+    <span class="brand"><span class="brand__mark"></span>Novatr<span class="brand__sub">simulators</span></span>
+    <span class="topbar__spacer"></span>
+    <span class="pill pill--draft" title="The numbers and consequences in these simulations are illustrative and have not yet been checked by a subject expert.">Draft: needs SME review</span>
+  </div></header>
+  <main class="page">
+    <div class="stack-lg">
+      <div class="stack" style="max-width:760px">
+        <div class="kicker">Learning by doing</div>
+        <h1>Make the decisions. See what they cause.</h1>
+        <p class="lead">Short simulations for architecture, engineering and construction learners. Each one takes 10 to 15 minutes and ends with a report that links the result back to your choices.</p>
+      </div>
+      <div class="grid-2">
+        <a class="card sim-card" href="./sims/construction-pm/">
+          <span class="pill" style="align-self:flex-start">Construction management</span>
+          <h2>Construction project manager</h2>
+          <p>Run a three-storey building project from the first week to handover. Decide on the programme, procurement, resources and risk, then deal with rain, late deliveries and a client who changes their mind.</p>
+          <ul><li>6 stages, about 16 decisions</li><li>Cost, time and quality tracked throughout</li></ul>
+          <span class="btn">Open simulation</span>
+        </a>
+        <a class="card sim-card" href="./sims/bim-coordination/">
+          <span class="pill" style="align-self:flex-start">BIM coordination</span>
+          <h2>BIM coordination: clash review</h2>
+          <p>Inspect a 3D model of a small building, find where ducts, pipes and cable trays clash with each other and the structure, and decide how to fix each one before it is built.</p>
+          <ul><li>8 clashes to find in a 3D model</li><li>Design-stage cost compared with site cost</li></ul>
+          <span class="btn">Open simulation</span>
+        </a>
+      </div>
+      <div class="card card--flat stack">
+        <h3>For the Novatr team</h3>
+        <p>These simulations are drafts. Every number, rule and consequence is illustrative and must be checked by a subject expert before learners see it.</p>
+        <div class="row">
+          <a class="btn btn--secondary btn--small" href="./review.html">Open the review pack</a>
+          <a class="btn btn--quiet" href="./sims/sample/">Sample scenario (shows how the base works)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

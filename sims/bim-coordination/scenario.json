@@ -1,0 +1,217 @@
+{
+  "id": "bim-coordination",
+  "kind": "clash-coordination",
+  "version": "0.1",
+  "title": "BIM coordination: clash review",
+  "reviewStatus": "needs SME review",
+  "purpose": "Learners inspect a simple building model, find places where structure and services clash, choose how to resolve each one, and see what their choices cost during construction.",
+  "assumedProgramme": "ASSUMPTION: a clash detection and coordination module in a BIM programme. Programme and module not yet confirmed by Vignesh.",
+  "smeNote": "The building, every clash, every figure and every 'who should move' rule below were written as illustrative placeholders by a non-expert. None is an industry standard. A subject expert must check all of them. The geometry is original and simplified: pipes are drawn level, and sizes are rounded.",
+  "track": "ARCHI",
+  "hints": 3,
+  "metrics": [
+    { "id": "resolved", "label": "Clashes resolved", "short": "Resolved", "suffix": " of 8", "start": 0, "betterWhen": "higher", "min": 0, "max": 8, "scoring": { "full": 8, "zero": 2 }, "weight": 1 },
+    { "id": "cost", "label": "Extra cost", "short": "Cost", "prefix": "₹ ", "suffix": " lakh", "decimals": 1, "start": 0, "betterWhen": "lower", "min": 0, "scoring": { "full": 2, "zero": 28 }, "weight": 1 },
+    { "id": "time", "label": "Delay", "short": "Delay", "suffix": " days", "suffixOne": " day", "start": 0, "betterWhen": "lower", "min": 0, "scoring": { "full": 2, "zero": 28 }, "weight": 1 },
+    { "id": "quality", "label": "Design quality", "short": "Quality", "suffix": " / 100", "start": 80, "betterWhen": "higher", "min": 0, "max": 100, "scoring": { "full": 82, "zero": 55 }, "weight": 1 }
+  ],
+  "intro": {
+    "kicker": "Simulation",
+    "lead": "The structural and services models for a small two-storey building have been combined for the first time. Find where they clash and decide what to do about each one before it is built.",
+    "roleTitle": "Your role",
+    "role": "You are the BIM coordinator. Each design team has modelled its own part: the concrete structure, the air ducts, the pipes, the sprinklers and the cable trays. Your job is to find where they run into each other and agree a fix while it is still only a drawing.",
+    "facts": [
+      { "label": "Building", "value": "2 floors", "note": "A made-up concrete-framed block, 18 m by 12 m" },
+      { "label": "Models combined", "value": "5", "note": "Structure, HVAC, plumbing, fire, electrical" },
+      { "label": "Your time", "value": "10 to 15 min", "note": "Find, decide, then see it built" }
+    ],
+    "howItWorks": [
+      "Drag to turn the model, scroll to zoom. Use the switches to hide a discipline or look at one floor.",
+      "When you see two things passing through each other, click that spot.",
+      "For each clash you find, choose how to resolve it. The model updates to show your fix.",
+      "When you finish the review, construction starts. Anything you missed, or left for site, is found the hard way."
+    ],
+    "startLabel": "Open the model",
+    "duration": "About 10 to 15 minutes"
+  },
+  "disciplines": [
+    { "id": "structure", "label": "Structure", "colour": "#D0D5DD" },
+    { "id": "hvac", "label": "HVAC: ducts and units", "colour": "#1570EF" },
+    { "id": "plumbing", "label": "Plumbing: pipes and drains", "colour": "#15B79E" },
+    { "id": "fire", "label": "Fire: sprinkler pipes", "colour": "#F63D68" },
+    { "id": "electrical", "label": "Electrical: cable trays", "colour": "#FDB022" },
+    { "id": "clearance", "label": "Maintenance access space", "colour": "#9B8AFB", "translucent": true }
+  ],
+  "levels": [
+    { "id": "L1", "label": "Ground floor" },
+    { "id": "L2", "label": "First floor" }
+  ],
+  "structure": {
+    "gridX": [0, 6, 12, 18],
+    "gridZ": [0, 6, 12],
+    "slabOverhang": 0.5,
+    "slabThickness": 0.2,
+    "columnSize": 0.45,
+    "beamWidth": 0.3,
+    "beamDepth": 0.6,
+    "floors": [
+      { "id": "ground", "name": "Ground floor", "level": "L1", "top": 0 },
+      { "id": "first", "name": "First floor", "level": "L2", "top": 3.6 },
+      { "id": "roof", "name": "Roof", "top": 7.2 }
+    ]
+  },
+  "elements": [
+    { "id": "duct-L1-a", "name": "Main supply duct, ground floor (first run)", "discipline": "hvac", "level": "L1", "shape": "box", "from": [1, 2.55, 3.6], "to": [9, 2.95, 4.4] },
+    { "id": "duct-L1-b", "name": "Main supply duct, ground floor (second run)", "discipline": "hvac", "level": "L1", "shape": "box", "from": [9, 2.7, 3.6], "to": [17, 3.1, 4.4] },
+    { "id": "chw-L1-1", "name": "Chilled water pipe, ground floor", "discipline": "plumbing", "level": "L1", "shape": "pipe", "axis": "z", "start": [4, 2.8, 1], "length": 2, "diameter": 0.15 },
+    { "id": "chw-L1-2", "name": "Chilled water pipe, ground floor", "discipline": "plumbing", "level": "L1", "shape": "pipe", "axis": "z", "start": [4, 2.8, 3], "length": 2, "diameter": 0.15 },
+    { "id": "chw-L1-3", "name": "Chilled water pipe, ground floor", "discipline": "plumbing", "level": "L1", "shape": "pipe", "axis": "z", "start": [4, 2.8, 5], "length": 6, "diameter": 0.15 },
+    { "id": "drain-L1-1", "name": "Drainage pipe (flows by gravity), ground floor", "discipline": "plumbing", "level": "L1", "shape": "pipe", "axis": "x", "start": [7, 2.85, 9], "length": 2.5, "diameter": 0.11 },
+    { "id": "drain-L1-2", "name": "Drainage pipe (flows by gravity), ground floor", "discipline": "plumbing", "level": "L1", "shape": "pipe", "axis": "x", "start": [9.5, 2.85, 9], "length": 1, "diameter": 0.11 },
+    { "id": "drain-L1-3", "name": "Drainage pipe (flows by gravity), ground floor", "discipline": "plumbing", "level": "L1", "shape": "pipe", "axis": "x", "start": [10.5, 2.85, 9], "length": 5.5, "diameter": 0.11 },
+    { "id": "tray-L1", "name": "Cable tray, ground floor", "discipline": "electrical", "level": "L1", "shape": "box", "from": [9.775, 2.8, 6.5], "to": [10.225, 2.9, 11.5] },
+    { "id": "spr-L1-main", "name": "Sprinkler main, ground floor", "discipline": "fire", "level": "L1", "shape": "pipe", "axis": "x", "start": [1, 2.6, 7.5], "length": 16, "diameter": 0.1 },
+    { "id": "spr-L1-branch", "name": "Sprinkler branch, ground floor", "discipline": "fire", "level": "L1", "shape": "pipe", "axis": "z", "start": [12, 2.6, 7.5], "length": 4.4, "diameter": 0.1 },
+    { "id": "riser", "name": "Water riser (vertical pipe)", "discipline": "plumbing", "levels": ["L1", "L2"], "shape": "pipe", "axis": "y", "start": [17, 0, 1], "length": 6.9, "diameter": 0.15 },
+    { "id": "duct-L2", "name": "Main supply duct, first floor", "discipline": "hvac", "level": "L2", "shape": "box", "from": [1, 6.15, 3.6], "to": [17, 6.55, 4.4] },
+    { "id": "tray-L2", "name": "Cable tray, first floor", "discipline": "electrical", "level": "L2", "shape": "box", "from": [2, 6.25, 4.275], "to": [15, 6.35, 4.725] },
+    { "id": "rw-L2", "name": "Rainwater pipe (flows by gravity), first floor", "discipline": "plumbing", "level": "L2", "shape": "pipe", "axis": "z", "start": [16, 6.8, 1], "length": 7, "diameter": 0.11 },
+    { "id": "fcu-L2", "name": "Fan coil unit, first floor", "discipline": "hvac", "level": "L2", "shape": "box", "from": [8.4, 6.0, 9.1], "to": [9.6, 6.5, 9.9] },
+    { "id": "access-fcu", "name": "Space needed to service the fan coil unit", "discipline": "clearance", "level": "L2", "shape": "box", "from": [8.4, 6.0, 8.3], "to": [9.6, 6.5, 9.1] },
+    { "id": "spr-L2-main", "name": "Sprinkler main, first floor", "discipline": "fire", "level": "L2", "shape": "pipe", "axis": "x", "start": [1, 6.3, 8.6], "length": 16, "diameter": 0.1 }
+  ],
+  "clashes": [
+    {
+      "id": "C1", "type": "Duct and beam", "title": "The main duct runs into a beam",
+      "elements": ["duct-L1-b", "beam-L1-z-C1"], "at": [12, 3.0, 4], "radius": 1.3,
+      "description": "On the ground floor, the second run of the main supply duct was drawn 150 mm higher than the first. Its top passes through the bottom of a concrete beam.",
+      "siteTitle": "Main duct at the beam, ground floor",
+      "options": [
+        { "id": "lower", "label": "Lower this duct run by 150 mm so it passes under the beam", "detail": "A drawing change by the HVAC designer.", "effects": { "cost": 0.2 }, "moves": [{ "element": "duct-L1-b", "by": [0, -0.15, 0] }], "result": "The HVAC designer lowers the run to match the first one. It now clears the beam.", "feedback": "The service moved, not the structure. Fixing it on the drawing cost a little design time and nothing else." },
+        { "id": "opening", "label": "Ask the structural engineer for an opening through the beam", "detail": "The duct stays where it is.", "effects": { "cost": 2.0, "time": 6, "quality": -4 }, "moves": [{ "element": "duct-L1-b", "by": [0, -0.15, 0] }], "result": "The structural engineer refuses: an opening this wide would cut through most of the beam. A week is lost before the duct is lowered after all.", "feedback": "Structure is the hardest thing to change. Asking it to move for a large duct wasted a week before the obvious fix was made." },
+        { "id": "site", "label": "Leave it for the installer to sort out on site", "detail": "No design cost now.", "effects": {}, "result": "The clash is noted and left in the model.", "feedback": "The clash was known and cheap to fix on the drawing. Leaving it meant paying site prices for the same fix.", "onSite": { "text": "The duct section arrives on site and does not fit under the beam. A flatter section is made to order, and the corridor ceiling is lowered around it.", "effects": { "cost": 4.5, "time": 4, "quality": -3 } } }
+      ],
+      "ifMissed": { "text": "Nobody spotted that the duct passes through a beam. The duct section arrives on site and does not fit. A flatter section is made to order, and the corridor ceiling is lowered around it.", "effects": { "cost": 4.5, "time": 4, "quality": -3 } }
+    },
+    {
+      "id": "C2", "type": "Pipe and duct", "title": "A chilled water pipe passes through the main duct",
+      "elements": ["chw-L1-2", "duct-L1-a"], "at": [4, 2.8, 4], "radius": 1.3,
+      "description": "On the ground floor, a 150 mm chilled water pipe crosses the main supply duct at the same height.",
+      "siteTitle": "Chilled water pipe at the main duct, ground floor",
+      "options": [
+        { "id": "pipe-over", "label": "Take the pipe up and over the duct", "detail": "Four extra bends in the pipe.", "effects": { "cost": 0.3 }, "moves": [{ "element": "chw-L1-2", "by": [0, 0.3, 0] }], "result": "The pipe rises over the duct between the beams and drops back down.", "feedback": "The smaller, more flexible service moved around the larger one. A few bends in a small pipe are cheap." },
+        { "id": "duct-under", "label": "Lower the whole duct run to pass under the pipe", "detail": "The duct drops by 350 mm along its length.", "effects": { "cost": 1.2 }, "moves": [{ "element": "duct-L1-a", "by": [0, -0.35, 0] }], "result": "The duct run is lowered along its whole length to clear one pipe.", "feedback": "This works, but it moved the largest item in the ceiling to make way for one of the smallest, and used up ceiling height along the whole run.", "onSite": { "tone": "warn", "text": "With the duct 350 mm lower, the ground floor corridor ceiling is lower than the architect designed.", "effects": { "quality": -3 } } },
+        { "id": "site", "label": "Leave it for the installers to sort out on site", "detail": "No design cost now.", "effects": {}, "result": "The clash is noted and left in the model.", "feedback": "Whoever installs first takes the space. The second trade then pays to work around it.", "onSite": { "text": "The duct is installed first. The pipe fitters arrive to find their route blocked, and cut and re-make the pipework with extra bends and new insulation.", "effects": { "cost": 3.0, "time": 3 } } }
+      ],
+      "ifMissed": { "text": "Nobody spotted the pipe crossing the duct. The duct is installed first, the pipe fitters find their route blocked, and the pipework is cut and re-made on site.", "effects": { "cost": 3.0, "time": 3 } }
+    },
+    {
+      "id": "C3", "type": "Drain and cable tray", "title": "A drainage pipe crosses a cable tray at the same height",
+      "elements": ["drain-L1-2", "tray-L1"], "at": [10, 2.85, 9], "radius": 1.3,
+      "description": "On the ground floor, a drainage pipe and a cable tray cross at the same height. The drainage pipe relies on a steady downward slope to flow.",
+      "siteTitle": "Drainage pipe at the cable tray, ground floor",
+      "options": [
+        { "id": "tray-over", "label": "Raise the cable tray to pass over the drain", "detail": "A drawing change by the electrical designer.", "effects": { "cost": 0.2 }, "moves": [{ "element": "tray-L1", "by": [0, 0.2, 0] }], "result": "The tray is raised 200 mm and passes over the drain.", "feedback": "A pipe that flows by gravity cannot go up and down. Cables can, so the tray moved." },
+        { "id": "drain-dip", "label": "Dip the drainage pipe under the tray", "detail": "Two extra bends in the drain.", "effects": { "cost": 0.3 }, "moves": [{ "element": "drain-L1-2", "by": [0, -0.25, 0] }], "result": "The drain is drawn with a dip under the tray.", "feedback": "The clash disappeared from the model, but a dip in a gravity drain holds water and solids. The model was clash-free and the design was wrong.", "onSite": { "text": "The dip in the drain collects solids and blocks within months of opening. The ceiling is opened and the pipe re-laid to a steady slope.", "effects": { "cost": 2.5, "quality": -8 } } },
+        { "id": "site", "label": "Leave it for the installers to sort out on site", "detail": "No design cost now.", "effects": {}, "result": "The clash is noted and left in the model.", "feedback": "On site the trade that arrives first wins. Here that was the wrong one.", "onSite": { "text": "The electricians install the tray first. The plumber cannot keep the slope of the drain and the tray has to be taken down and re-fixed higher.", "effects": { "cost": 2.8, "time": 3 } } }
+      ],
+      "ifMissed": { "text": "Nobody spotted the drain and tray crossing. The electricians install the tray first, the plumber cannot keep the slope of the drain, and the tray is taken down and re-fixed higher.", "effects": { "cost": 2.8, "time": 3 } }
+    },
+    {
+      "id": "C4", "type": "Pipe and column", "title": "A sprinkler pipe runs straight into a column",
+      "elements": ["spr-L1-branch", "col-L1-C3"], "at": [12, 2.6, 11.85], "radius": 1.3,
+      "description": "On the ground floor, a sprinkler branch pipe was drawn along a grid line and ends inside a concrete column.",
+      "siteTitle": "Sprinkler branch at the column, ground floor",
+      "options": [
+        { "id": "shift", "label": "Shift the pipe 500 mm to one side of the column", "detail": "A drawing change by the fire designer.", "effects": { "cost": 0.1 }, "moves": [{ "element": "spr-L1-branch", "by": [0.5, 0, 0] }], "result": "The branch is redrawn half a metre off the grid line and clears the column.", "feedback": "A pipe drawn through a column is a drafting slip. A small sideways move fixes it for almost nothing." },
+        { "id": "move-column", "label": "Ask the structural engineer to move the column", "detail": "The pipe stays where it is.", "effects": { "cost": 1.5, "time": 5, "quality": -3 }, "moves": [{ "element": "spr-L1-branch", "by": [0.5, 0, 0] }], "result": "The structural engineer declines to move a column for a 100 mm pipe. Five days are lost before the pipe is shifted after all.", "feedback": "Columns carry the building. They do not move for a small pipe. The request cost time and goodwill." },
+        { "id": "site", "label": "Leave it: the installer will go around the column", "detail": "No design cost now.", "effects": {}, "result": "The clash is noted and left in the model.", "feedback": "The installer will go around it, but with pipework already made to the wrong drawing.", "onSite": { "text": "The pre-made sprinkler pipework does not fit past the column. New sections are made and the sprinkler head positions are re-checked.", "effects": { "cost": 1.2, "time": 2 } } }
+      ],
+      "ifMissed": { "text": "Nobody spotted the sprinkler pipe drawn through a column. The pre-made pipework does not fit, new sections are made, and the sprinkler head positions are re-checked.", "effects": { "cost": 1.2, "time": 2 } }
+    },
+    {
+      "id": "C5", "type": "Duct and cable tray", "title": "A cable tray overlaps the main duct along its whole length",
+      "elements": ["tray-L2", "duct-L2"], "at": [8.5, 6.3, 4.35], "radius": 7,
+      "description": "On the first floor, the cable tray and the main duct run side by side, but the tray was drawn 125 mm inside the duct for 13 metres.",
+      "siteTitle": "Cable tray beside the main duct, first floor",
+      "options": [
+        { "id": "shift", "label": "Shift the tray 300 mm sideways into clear space", "detail": "A drawing change by the electrical designer.", "effects": { "cost": 0.2 }, "moves": [{ "element": "tray-L2", "by": [0, 0, 0.3] }], "result": "The tray moves sideways and now runs beside the duct with a gap.", "feedback": "There was free space next to the duct. The simplest fix kept both services at the same height and easy to reach." },
+        { "id": "stack", "label": "Put the tray underneath the duct", "detail": "Uses 250 mm more ceiling depth.", "effects": { "cost": 0.6 }, "moves": [{ "element": "tray-L2", "by": [0, -0.25, -0.5] }], "result": "The tray is moved to run directly under the duct.", "feedback": "Stacking removed the clash but used ceiling height that was not needed.", "onSite": { "tone": "warn", "text": "With the tray hung under the duct, the first floor corridor ceiling is lower than the architect designed.", "effects": { "quality": -3 } } },
+        { "id": "site", "label": "Leave it for the installers to sort out on site", "detail": "No design cost now.", "effects": {}, "result": "The clash is noted and left in the model.", "feedback": "A clash that runs for 13 metres is the most expensive kind to find on site.", "onSite": { "text": "The duct goes in first. The electricians find the tray brackets land inside the duct for the whole run. Thirteen metres of tray and its supports are re-set out and re-fixed.", "effects": { "cost": 5.0, "time": 5 } } }
+      ],
+      "ifMissed": { "text": "Nobody spotted the tray overlapping the duct. The duct goes in first, and thirteen metres of tray and its supports have to be re-set out and re-fixed.", "effects": { "cost": 5.0, "time": 5 } }
+    },
+    {
+      "id": "C6", "type": "Pipe and floor slab", "title": "The water riser passes through the first floor slab",
+      "elements": ["riser", "slab-first"], "at": [17, 3.5, 1], "radius": 1.3,
+      "description": "The vertical water riser goes up through the first floor slab. The model shows solid concrete at this point. A riser has to pass through the floor somewhere.",
+      "siteTitle": "Water riser at the first floor slab",
+      "options": [
+        { "id": "confirm", "label": "Check the structural drawings and confirm the opening with the structural engineer", "detail": "A short query.", "effects": { "cost": 0.1, "quality": 2 }, "result": "The engineer finds that the sleeve on the structural drawing is 400 mm from where the riser is modelled. The sleeve is moved on the drawing before the slab is cast, and added to the model.", "feedback": "Not every clash needs a redesign. Some need a question. Asking it found a real mismatch between two drawings." },
+        { "id": "dismiss", "label": "Close it as a false alarm: risers always go through slabs", "detail": "No action.", "effects": {}, "result": "The clash is closed without checking.", "feedback": "The clash looked like a false alarm and was closed on an assumption. A clash can only be closed on evidence.", "onSite": { "text": "The sleeve cast into the slab is 400 mm away from the riser position. The slab is scanned for reinforcement and a new hole is cored through it.", "effects": { "cost": 2.2, "time": 3, "quality": -3 } } },
+        { "id": "outside", "label": "Move the riser to the outside of the building", "detail": "Avoids the slab altogether.", "effects": { "cost": 2.5, "time": 2, "quality": -4 }, "result": "The riser is redrawn on the outside wall, with new connections back into each floor.", "feedback": "This avoided the question and did not answer it. It added pipework and wall penetrations to solve something a short query would have settled." }
+      ],
+      "ifMissed": { "text": "Nobody checked where the riser passes through the slab. The sleeve cast into the slab is 400 mm away from the riser. The slab is scanned for reinforcement and a new hole is cored.", "effects": { "cost": 2.2, "time": 3, "quality": -3 } }
+    },
+    {
+      "id": "C7", "type": "Access space", "title": "A sprinkler pipe runs through the space needed to service a unit",
+      "elements": ["spr-L2-main", "access-fcu"], "at": [9, 6.3, 8.6], "radius": 1.3,
+      "description": "On the first floor, a sprinkler main passes through the clear space in front of a fan coil unit. Nothing solid touches, but that space is needed to pull out the filter and motor.",
+      "siteTitle": "Access to the fan coil unit, first floor",
+      "options": [
+        { "id": "reroute", "label": "Move the sprinkler main 700 mm clear of the access space", "detail": "A drawing change by the fire designer.", "effects": { "cost": 0.2 }, "moves": [{ "element": "spr-L2-main", "by": [0, 0, -0.7] }], "result": "The sprinkler main is redrawn clear of the access space.", "feedback": "A clash does not have to be two solid things touching. Space for people to maintain equipment is part of the design." },
+        { "id": "approve", "label": "Approve it: nothing actually touches", "detail": "No action.", "effects": {}, "result": "The clash is closed as acceptable.", "feedback": "Nothing touched, so it was approved. The building could be built but the unit could not be maintained.", "onSite": { "text": "At commissioning the maintenance team cannot remove the filter from the fan coil unit. The sprinkler main is drained, cut and re-routed above a finished ceiling.", "effects": { "cost": 3.5, "time": 3, "quality": -5 } } },
+        { "id": "move-unit", "label": "Move the fan coil unit and its access space 600 mm away from the pipe", "detail": "The duct connections to the unit change.", "effects": { "cost": 0.8 }, "moves": [{ "element": "fcu-L2", "by": [0, 0, 0.6] }, { "element": "access-fcu", "by": [0, 0, 0.6] }], "result": "The unit and its access space are moved clear of the pipe.", "feedback": "This works. Moving the unit and its connections costs more than moving one straight pipe." }
+      ],
+      "ifMissed": { "text": "Nobody spotted the pipe in front of the fan coil unit. At commissioning the filter cannot be removed. The sprinkler main is drained, cut and re-routed above a finished ceiling.", "effects": { "cost": 3.5, "time": 3, "quality": -5 } }
+    },
+    {
+      "id": "C8", "type": "Drain and beam", "title": "A rainwater pipe passes through a beam",
+      "elements": ["rw-L2", "beam-L2-x-C2"], "at": [16, 6.8, 6], "radius": 1.3,
+      "description": "On the first floor, a rainwater pipe from the roof runs just under the roof slab and passes through the middle of a beam. It flows by gravity, so it cannot rise, and it has little height to lose.",
+      "siteTitle": "Rainwater pipe at the roof beam",
+      "options": [
+        { "id": "sleeve", "label": "Ask the structural engineer for a sleeve through the beam", "detail": "Takes a couple of days to check and draw.", "effects": { "cost": 0.4, "time": 2 }, "result": "The engineer checks the beam and approves a 150 mm sleeve at mid-depth, away from the supports. It is added to the structural drawings before the beam is cast.", "feedback": "Structure usually stays put, but a small planned sleeve, checked by the engineer before casting, can be the best route for a gravity pipe." },
+        { "id": "drop", "label": "Drop the pipe below the beam and below the main duct", "detail": "The pipe drops by 750 mm.", "effects": { "cost": 0.9 }, "moves": [{ "element": "rw-L2", "by": [0, -0.75, 0] }], "result": "The pipe is lowered to pass under both the beam and the duct.", "feedback": "This avoids the structure, but the pipe had to drop below the duct as well, which used a lot of ceiling height.", "onSite": { "tone": "warn", "text": "With the rainwater pipe 750 mm lower, the first floor ceiling near the east end is lower than the architect designed.", "effects": { "quality": -3 } } },
+        { "id": "site", "label": "Leave it: the site team can drill through the beam", "detail": "No design cost now.", "effects": {}, "result": "The clash is noted and left in the model.", "feedback": "A hole planned before casting is a sleeve. A hole drilled afterwards without a check is damage.", "onSite": { "text": "The plumber drills through the cast beam and cuts reinforcing bars. Work stops in the area while the structural engineer designs a repair.", "effects": { "cost": 6.5, "time": 6, "quality": -8 } } }
+      ],
+      "ifMissed": { "text": "Nobody spotted the rainwater pipe passing through the beam. The plumber drills through the cast beam and cuts reinforcing bars. Work stops while the structural engineer designs a repair.", "effects": { "cost": 6.5, "time": 6, "quality": -8 } }
+    }
+  ],
+  "siteEvents": [
+    {
+      "id": "ceilings", "title": "Ceiling heights across the building",
+      "when": { "any": [
+        { "all": [{ "chose": "C2:duct-under" }, { "chose": "C5:stack" }] },
+        { "all": [{ "chose": "C2:duct-under" }, { "chose": "C8:drop" }] },
+        { "all": [{ "chose": "C5:stack" }, { "chose": "C8:drop" }] }
+      ] },
+      "variants": [
+        { "id": "rejected", "tone": "bad", "text": "Each lowered service looked acceptable alone. Together they push the ceilings below the agreed minimum in more than one area. The architect rejects the ceiling layout and it is redesigned with boxed-in sections.", "because": ["C2", "C5", "C8"], "effects": { "cost": 1.5, "time": 3, "quality": -4 } }
+      ]
+    }
+  ],
+  "report": {
+    "kicker": "Coordination report",
+    "metricsTitle": "What the clashes cost in the end",
+    "causesTitle": "What happened during construction",
+    "reviewTitle": "The clashes, one by one",
+    "bands": [
+      { "min": 85, "label": "A well-coordinated model", "text": "You found the clashes and fixed them on the drawings, where a fix costs a little design time. Very little was left to go wrong on site." },
+      { "min": 60, "label": "Mostly coordinated", "text": "Most clashes were dealt with in the model. The ones that were missed, or resolved the hard way, are where the cost and delay came from." },
+      { "min": 35, "label": "Too much left for site", "text": "Several clashes reached the site. Each one cost many times what the drawing change would have." },
+      { "min": 0, "label": "Coordination on site, not in the model", "text": "Most clashes were found by the installers. That is the most expensive place to find them. Look at the difference between design-stage and site costs below, then try again." }
+    ],
+    "insights": [
+      { "when": { "metric": "resolved", "gte": 8 }, "tone": "good", "title": "You found every clash", "text": "Nothing was left for the installers to discover." },
+      { "when": { "metric": "resolved", "lt": 8 }, "tone": "bad", "title": "Missed clashes were the costliest", "text": "A clash nobody decides on becomes a site problem at site prices. Turn each discipline on and off, and look at one floor at a time, to make them easier to see." },
+      { "when": { "any": [{ "chose": "C1:site" }, { "chose": "C2:site" }, { "chose": "C3:site" }, { "chose": "C4:site" }, { "chose": "C5:site" }, { "chose": "C8:site" }] }, "tone": "bad", "title": "\"Sort it out on site\" cost many times more", "text": "Compare the cost of a drawing change with the cost of the same fix on site. That gap is the reason coordination is done in the model." },
+      { "when": { "any": [{ "chose": "C1:opening" }, { "chose": "C4:move-column" }] }, "tone": "warn", "title": "Structure moves last", "text": "Beams and columns are the hardest things to change. Services usually move around them, smaller and more flexible ones first." },
+      { "when": { "chose": "C3:drain-dip" }, "tone": "bad", "title": "A clash-free model is not always a correct design", "text": "Dipping the drain removed the clash and broke the drain. Pipes that flow by gravity keep their slope, and other services move around them." },
+      { "when": { "chose": "C3:tray-over" }, "tone": "good", "title": "Gravity pipes kept their slope", "text": "You moved the cable tray, which can go up and over, and left the drain on its steady fall." },
+      { "when": { "chose": "C6:confirm" }, "tone": "good", "title": "You asked before closing a clash", "text": "Some clashes need a question, not a redesign. Asking found a real mismatch between the model and the structural drawings." },
+      { "when": { "chose": "C7:approve" }, "tone": "bad", "title": "Clearance clashes are real clashes", "text": "Nothing touched, but the unit could not be maintained. Space for access is part of the design." },
+      { "when": { "chose": "C8:sleeve" }, "tone": "good", "title": "A planned opening, checked by the engineer", "text": "Structure can sometimes make way for a service, when the engineer checks it and it is built in before casting." }
+    ]
+  }
+}
