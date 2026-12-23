@@ -304,7 +304,7 @@ How the learner is scored. A value at "full marks" or better scores 100 for that
 
 | Ref | Measure | Starts at | Plan | Full marks at | Zero marks at | Weight | SME verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| BC-M1 | Clashes resolved | 0 of 8 | none | 8 of 8 | 2 of 8 | 1 |  |
+| BC-M1 | Clashes dealt with | 0 of 8 | none | 8 of 8 | 2 of 8 | 1 |  |
 | BC-M2 | Extra cost | ₹ 0.0 lakh | none | ₹ 2.0 lakh | ₹ 28.0 lakh | 1 |  |
 | BC-M3 | Delay | 0 days | none | 2 days | 28 days | 1 |  |
 | BC-M4 | Design quality | 80 / 100 | none | 82 / 100 | 55 / 100 | 1 |  |
@@ -383,8 +383,8 @@ These are the general lessons the report states. Check each is true and worded t
 
 | Ref | Shown when | Message | SME verdict |
 | --- | --- | --- | --- |
-| BC-T1 | Clashes resolved is at least 8 of 8 | You found every clash: Nothing was left for the installers to discover. |  |
-| BC-T2 | Clashes resolved is less than 8 of 8 | Missed clashes were the costliest: A clash nobody decides on becomes a site problem at site prices. Turn each discipline on and off, and look at one floor at a time, to make them easier to see. |  |
+| BC-T1 | Clashes dealt with is at least 8 of 8 | You found every clash: Nothing was left for the installers to discover. |  |
+| BC-T2 | Clashes dealt with is less than 8 of 8 | Missed clashes were the costliest: A clash nobody decides on becomes a site problem at site prices. Turn each discipline on and off, and look at one floor at a time, to make them easier to see. |  |
 | BC-T3 | (the learner chose "Leave it for the installer to sort out on site") OR (the learner chose "Leave it for the installers to sort out on site") OR (the learner chose "Leave it for the installers to sort out on site") OR (the learner chose "Leave it: the installer will go around the column") OR (the learner chose "Leave it for the installers to sort out on site") OR (the learner chose "Leave it: the site team can drill through the beam") | "Sort it out on site" cost many times more: Compare the cost of a drawing change with the cost of the same fix on site. That gap is the reason coordination is done in the model. |  |
 | BC-T4 | (the learner chose "Ask the structural engineer for an opening through the beam") OR (the learner chose "Ask the structural engineer to move the column") | Structure moves last: Beams and columns are the hardest things to change. Services usually move around them, smaller and more flexible ones first. |  |
 | BC-T5 | the learner chose "Dip the drainage pipe under the tray" | A clash-free model is not always a correct design: Dipping the drain removed the clash and broke the drain. Pipes that flow by gravity keep their slope, and other services move around them. |  |

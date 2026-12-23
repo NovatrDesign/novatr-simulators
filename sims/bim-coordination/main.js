@@ -166,6 +166,15 @@ function useHint() {
   renderPanel();
 }
 
+// An accessible way through for anyone who cannot use a mouse on the 3D view.
+async function useListMode() {
+  const yes = await confirmDialog({ title: 'Review from a list?', text: 'All the clashes will be listed for you, so you skip the search and go straight to deciding how to resolve each one. Your report will note that the list was used.', confirm: 'Show the list' });
+  if (!yes) return;
+  run.extra.listMode = true;
+  for (const c of raw.clashes) if (!isFound(c.id)) { run.extra.found.push(c.id); viewer?.setMarker(c.id, c.at, 'open', levelsOf(c)); }
+  save(); renderPanel();
+}
+
 function renderPanel() {
   const found = run.extra.found.map(clash);
   const open = found.filter((c) => !isResolved(c.id));
@@ -176,7 +185,8 @@ function renderPanel() {
     h('div', { class: 'row row--between' },
       h('div', {}, h('div', { class: 'kicker' }, 'Clashes found'), h('div', { class: 'found-count', id: 'found-count' }, String(found.length))),
       viewer ? h('button', { class: 'btn btn--secondary btn--small', id: 'hint', type: 'button', disabled: hintsLeft <= 0 || found.length === raw.clashes.length, onClick: useHint }, `Show me where to look (${hintsLeft} left)`) : null),
-    found.length === 0 ? h('div', { class: 'empty' }, h('strong', {}, 'Nothing reported yet'), h('p', {}, 'Turn the model and look where ducts, pipes and trays cross each other or meet the concrete frame. Click the spot where two things pass through each other.')) : null);
+    found.length === 0 ? h('div', { class: 'empty' }, h('strong', {}, 'Nothing reported yet'), h('p', {}, 'Turn the model and look where ducts, pipes and trays cross each other or meet the concrete frame. Click the spot where two things pass through each other.'),
+      viewer ? h('button', { class: 'btn btn--quiet', id: 'list-mode', type: 'button', onClick: useListMode }, 'I cannot use the 3D view: show me the clashes as a list') : null) : null);
 
   let detail = null;
   if (c) {
@@ -281,7 +291,7 @@ function comparison() {
     const missed = isMissed(d.optionId);
     return h('tr', {},
       h('td', {}, h('strong', {}, c.title), h('br'), h('span', { class: 'muted' }, c.type)),
-      h('td', {}, h('span', { class: `status status--${missed ? 'bad' : 'good'}` }, icon(missed ? 'cross' : 'check', 14), missed ? 'Missed' : run.extra.hinted.includes(c.id) ? 'Found with a hint' : 'Found')),
+      h('td', {}, h('span', { class: `status status--${missed ? 'bad' : 'good'}` }, icon(missed ? 'cross' : 'check', 14), missed ? 'Missed' : run.extra.listMode ? 'Listed for you' : run.extra.hinted.includes(c.id) ? 'Found with a hint' : 'Found')),
       h('td', {}, missed ? '' : d.optionLabel),
       h('td', { class: 'num' }, missed ? '' : `${formatValue(cost, d.effects.cost || 0)} · ${formatValue(time, d.effects.time || 0)}`),
       h('td', { class: 'num' }, s && (s.effects.cost || s.effects.time) ? `${formatValue(cost, s.effects.cost || 0)} · ${formatValue(time, s.effects.time || 0)}` : 'Nothing'));

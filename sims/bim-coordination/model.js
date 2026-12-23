@@ -78,7 +78,7 @@ export function toEngineScenario(raw) {
         id: o.id, label: o.label, detail: o.detail, result: o.result, feedback: o.feedback,
         effects: { ...(o.effects || {}), resolved: 1 }, setFlags: o.setFlags,
       })),
-      { id: MISSED, label: 'Not found during the review', result: '', feedback: 'This clash was still in the model when the review closed, so nobody decided how to deal with it.', effects: {}, setFlags: [`missed.${c.id}`] },
+      { id: MISSED, label: 'Not found during the review', lead: 'What happened: ', result: '', feedback: 'This clash was still in the model when the review closed, so nobody decided how to deal with it.', effects: {}, setFlags: [`missed.${c.id}`] },
     ],
   }));
   const events = raw.clashes.map((c) => ({

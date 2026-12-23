@@ -36,7 +36,7 @@ One extra consequence links choices together: lowering services in two or more p
 ## Scoring
 | Measure | Starts | Full marks | Zero marks |
 | --- | --- | --- | --- |
-| Clashes resolved | 0 of 8 | 8 | 2 or fewer |
+| Clashes dealt with | 0 of 8 | 8 | 2 or fewer |
 | Extra cost | ₹ 0 | ₹ 2 lakh or less | ₹ 28 lakh or more |
 | Delay | 0 days | 2 days or less | 28 days or more |
 | Design quality | 80 / 100 | 82 or more | 55 or less |

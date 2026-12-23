@@ -11,7 +11,8 @@
   <noscript>This simulation needs JavaScript to run.</noscript>
   <script type="module">
     import { startRunner } from '../../shared/js/runner.js';
-    window.sim = startRunner({ scenarioUrl: './scenario.json' });
+    import { siteArt } from './site-art.js';
+    window.sim = startRunner({ scenarioUrl: './scenario.json', stageArt: siteArt });
   </script>
 </body>
 </html>

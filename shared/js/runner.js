@@ -4,7 +4,8 @@ import { newRun, choose, runEvents, closeRound, finish, visibleDecisions, option
 import { h, icon, mountShell, renderMetrics, effectChips, saveRun, loadRun, clearRun, loadScenario, showFatal, confirmDialog, scrollTop, toast, rich } from './ui.js';
 import { renderReport } from './report.js';
 
-export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
+// `stageArt(stageIndex)` is optional: a simulation can pass a function that returns a picture for the stage.
+export async function startRunner({ scenarioUrl = './scenario.json', stageArt = null } = {}) {
   let scenario;
   try { scenario = await loadScenario(scenarioUrl); } catch (e) { showFatal(e); return; }
 
@@ -90,11 +91,13 @@ export async function startRunner({ scenarioUrl = './scenario.json' } = {}) {
     main.className = 'page page--narrow';
     main.replaceChildren(h('div', { class: 'stack-lg' },
       stepper(),
+      h('div', { class: stageArt ? 'stage-head' : '' },
       h('div', { class: 'stack' },
         h('div', { class: 'kicker' }, r.period || `${scenario.roundWord || 'Round'} ${run.roundIndex + 1} of ${scenario.rounds.length}`),
         h('h2', {}, r.title),
         h('p', { class: 'lead' }, T(r.brief || '')),
         notes.map((n) => h('div', { class: 'insight insight--warn' }, icon('info', 22), h('div', {}, h('strong', {}, n.title || 'Carried over from earlier'), h('p', {}, T(n.text)))))),
+        stageArt ? h('div', { class: 'card card--flat stage-art' }, stageArt(run.roundIndex)) : null),
       ...cards,
       h('div', { class: 'actionbar' }, status, confirmBtn)));
     refresh();

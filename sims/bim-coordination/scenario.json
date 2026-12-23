@@ -10,7 +10,7 @@
   "track": "ARCHI",
   "hints": 3,
   "metrics": [
-    { "id": "resolved", "label": "Clashes resolved", "short": "Resolved", "suffix": " of 8", "start": 0, "betterWhen": "higher", "min": 0, "max": 8, "scoring": { "full": 8, "zero": 2 }, "weight": 1 },
+    { "id": "resolved", "label": "Clashes dealt with", "short": "Dealt with", "suffix": " of 8", "deltaSuffix": "", "start": 0, "betterWhen": "higher", "min": 0, "max": 8, "scoring": { "full": 8, "zero": 2 }, "weight": 1 },
     { "id": "cost", "label": "Extra cost", "short": "Cost", "prefix": "₹ ", "suffix": " lakh", "decimals": 1, "start": 0, "betterWhen": "lower", "min": 0, "scoring": { "full": 2, "zero": 28 }, "weight": 1 },
     { "id": "time", "label": "Delay", "short": "Delay", "suffix": " days", "suffixOne": " day", "start": 0, "betterWhen": "lower", "min": 0, "scoring": { "full": 2, "zero": 28 }, "weight": 1 },
     { "id": "quality", "label": "Design quality", "short": "Quality", "suffix": " / 100", "deltaSuffix": " points", "deltaSuffixOne": " point", "start": 80, "betterWhen": "higher", "min": 0, "max": 100, "scoring": { "full": 82, "zero": 55 }, "weight": 1 }

@@ -105,7 +105,7 @@ export function choose(scenario, run, decisionId, optionId) {
   const effects = applyEffects(scenario, run, option.effects);
   const entry = {
     type: 'decision', roundId: round.id, roundTitle: round.title, id: decision.id,
-    category: decision.category || null, title: decision.title, optionId, optionLabel: option.label,
+    category: decision.category || null, title: decision.title, optionId, optionLabel: option.label, lead: option.lead || null,
     text: option.result || '', feedback: option.feedback || '', effects,
   };
   run.log.push(entry);

@@ -124,7 +124,7 @@ export function renderReport(main, scenario, run, { onRestart, extraSections = [
 
   const tiles = h('section', { class: 'stack' },
     h('h2', {}, report.metricsTitle || 'How the project ended'),
-    h('div', { class: scenario.metrics.filter((m) => !m.hidden).length === 2 ? 'grid-2' : 'grid-3' }, scenario.metrics.filter((m) => !m.hidden).map((m) => metricTile(scenario, run, m, scores))),
+    h('div', { class: scenario.metrics.filter((m) => !m.hidden).length % 3 === 0 ? 'grid-3' : 'grid-2' }, scenario.metrics.filter((m) => !m.hidden).map((m) => metricTile(scenario, run, m, scores))),
     run.history.length > 1 ? h('details', {}, h('summary', {}, 'Show these numbers as a table'), historyTable(scenario, run)) : null);
 
   const causes = h('section', { class: 'stack' },
@@ -148,7 +148,7 @@ export function renderReport(main, scenario, run, { onRestart, extraSections = [
       return h('div', { class: 'review-item stack' },
         h('div', { class: 'row' }, d.category ? h('span', { class: 'pill' }, d.category) : null, h('span', { class: 'muted' }, d.roundTitle)),
         h('h4', {}, d.title),
-        h('p', {}, 'You chose: ', h('strong', { style: 'color:var(--text-main)' }, d.optionLabel)),
+        h('p', {}, d.lead || 'You chose: ', h('strong', { style: 'color:var(--text-main)' }, d.optionLabel)),
         d.feedback ? h('p', {}, T(d.feedback)) : null,
         h('div', { class: 'effects' }, effectChips(scenario, d.effects)),
         others.length ? h('details', {}, h('summary', {}, 'See the other options'),
