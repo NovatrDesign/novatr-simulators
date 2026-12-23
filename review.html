@@ -85,7 +85,7 @@
           h('h1', {}, 'Review pack'),
           h('p', { class: 'lead' }, 'Every number, rule and consequence in the simulation is listed here, one line each. All of them were written as illustrative placeholders by a non-expert and none is an industry standard. Mark each line OK or needing change. Your marks are saved in this browser; download them as a spreadsheet when you are done.')),
         h('div', { class: 'tabs' }, SIMS.map(([sid, label]) => h('button', { type: 'button', 'aria-pressed': String(sid === id), onClick: () => show(sid) }, label)),
-          h('a', { class: 'btn btn--quiet', href: `./sims/${id}/` }, 'Play this simulation')),
+          h('a', { class: 'btn btn--quiet', href: `./sims/${id}/index.html` }, 'Play this simulation')),
         h('div', { class: 'insight insight--warn' }, h('span', {}), h('div', {}, h('strong', {}, `${pack.title} · version ${pack.version} · ${pack.status}`), h('p', {}, pack.note))),
         bar,
         pack.sections.map((s) => h('section', { class: 'stack' }, h('h2', {}, s.title), s.intro ? h('p', {}, s.intro) : null,
