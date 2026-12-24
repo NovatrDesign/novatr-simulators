@@ -17,9 +17,11 @@ if (shots) mkdirSync(shots, { recursive: true });
 const port = 4273;
 const server = spawn(process.execPath, [fileURLToPath(new URL('../../tools/serve.mjs', import.meta.url))], { env: { ...process.env, PORT: String(port) }, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 700));
-const base = `http://localhost:${port}`;
+// Set SIM_BASE_URL to test a hosted copy, for example https://example.org/novatr-simulators
+const base = (process.env.SIM_BASE_URL || `http://localhost:${port}`).replace(/\/$/, '');
 
-const browser = await chromium.launch();
+const proxy = process.env.SIM_BASE_URL && (process.env.HTTPS_PROXY || process.env.https_proxy);
+const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
 const failures = [];
 const check = (ok, message) => { console.log(`${ok ? '  ok  ' : '  FAIL'}  ${message}`); if (!ok) failures.push(message); };
 

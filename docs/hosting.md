@@ -5,6 +5,15 @@ A static website. There is no server code, no database, no login, no build step 
 
 Files needed at run time: `index.html`, `review.html`, `shared/`, `sims/`. Everything else (`docs/`, `tools/`, `tests/`, `package.json`) is for the team.
 
+## Review copy for mentors
+A draft copy is hosted free on GitHub Pages, straight from this repository's branch: https://novatrdesign.github.io/novatr-simulators/
+
+It has no login, so anyone with the link can open it. It is for mentors reviewing the content, not for learners. It updates by itself a minute or two after each upload to the branch. To test it:
+
+```bash
+SIM_BASE_URL=https://novatrdesign.github.io/novatr-simulators npm run test:browser
+```
+
 ## Requirements
 - Served over http or https (the pages load their content files with `fetch`, so opening a file directly from disk does not work).
 - A current browser. Simulation 2 uses WebGL for the 3D view and falls back to a list if WebGL is missing.
