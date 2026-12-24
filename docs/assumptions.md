@@ -13,7 +13,7 @@ Vignesh asked for the build to go ahead without stopping for answers. Everything
 | 5 | "Error" colour. It is blank in the Brain. | Orange dark 600 (a Brain colour) stands in for it. | `shared/css/tokens.css`, marked PROPOSED |
 | 6 | Novatr logo. There is no logo file in the Brain. | No logo. The header shows the word "Novatr" in Figtree with a small accent square. | `mountShell` in `shared/js/ui.js` and `index.html` |
 | 7 | Catways (handwritten font). No font file or licence in the Brain. | The Brain's own fallback, Figtree Medium Italic (rule SD-033). | `--font-hand` in `shared/css/tokens.css` |
-| 8 | Who are the subject experts? | Not known. The review pack is written for any expert in the subject. | n/a |
+| 8 | Which mentors review each simulation, and how do they receive the review pack? | Reviewers **confirmed 2026-12-24**: the mentors in Novatr's system. Named mentors and the way the pack reaches them are not yet decided. | n/a |
 | 9 | Where will this be hosted for review? | Nowhere yet. Nothing has been published on GitHub Pages or Vercel. | See `hosting.md` |
 | 10 | Should results be sent to the learning platform? | The page announces the result when a run ends, so the platform can pick it up later. Nothing is sent anywhere today. | See `hosting.md` |
 
