@@ -52,7 +52,7 @@ export function buildReview(scenario, raw = scenario) {
     intro: 'The made-up project the learner works on. Check that it is believable and suitable for the programme.',
     columns: ['Ref', 'Item', 'What the simulation says', ask],
     rows: [
-      ['Purpose', raw.purpose], ['Programme it supports', raw.assumedProgramme], ['Lead text', scenario.intro?.lead], ['Learner role', scenario.intro?.role],
+      ['Purpose', raw.purpose], ['Programme it supports', raw.assumedProgramme], ...(raw.courseLinks || []).map((l) => [`Course link: ${l.ref}`, `${l.concept}. Where it appears: ${l.where}`]), ['Lead text', scenario.intro?.lead], ['Learner role', scenario.intro?.role],
       ...(scenario.intro?.facts || []).map((f) => [`Fact: ${f.label}`, `${f.value}${f.note ? ` (${f.note})` : ''}`]),
     ].filter((r) => r[1]).map((r, i) => ({ ref: `${P}-A${i + 1}`, cells: r })),
   });

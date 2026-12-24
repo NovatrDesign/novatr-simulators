@@ -195,7 +195,7 @@ function renderPanel() {
     const entry = run.log.find((e) => e.type === 'decision' && e.id === c.id);
     const apply = h('button', { class: 'btn', id: 'apply', type: 'button', disabled: !pendingOption, onClick: () => resolve(c) }, 'Apply this decision');
     detail = h('section', { class: 'card card--accent stack', id: 'clash-detail', 'data-clash': c.id },
-      h('div', { class: 'row' }, h('span', { class: 'pill' }, c.type), h('span', { class: 'muted' }, levelsOf(c).map((l) => raw.levels.find((x) => x.id === l).label).join(' and '))),
+      h('div', { class: 'row' }, h('span', { class: 'pill' }, c.type), c.clashKind ? h('span', { class: 'muted' }, T(c.clashKind)) : null, h('span', { class: 'muted' }, levelsOf(c).map((l) => raw.levels.find((x) => x.id === l).label).join(' and '))),
       h('h3', {}, c.title),
       h('p', {}, T(c.description)),
       h('p', { class: 'muted' }, `Between: ${names[0]}  and  ${names[1]}`),
@@ -290,7 +290,7 @@ function comparison() {
     const s = run.log.find((e) => e.type === 'event' && e.id === `site-${c.id}`);
     const missed = isMissed(d.optionId);
     return h('tr', {},
-      h('td', {}, h('strong', {}, c.title), h('br'), h('span', { class: 'muted' }, c.type)),
+      h('td', {}, h('strong', {}, c.title), h('br'), h('span', { class: 'muted' }, [c.type, c.clashKind].filter(Boolean).join(' · '))),
       h('td', {}, h('span', { class: `status status--${missed ? 'bad' : 'good'}` }, icon(missed ? 'cross' : 'check', 14), missed ? 'Missed' : run.extra.listMode ? 'Listed for you' : run.extra.hinted.includes(c.id) ? 'Found with a hint' : 'Found')),
       h('td', {}, missed ? '' : d.optionLabel),
       h('td', { class: 'num' }, missed ? '' : `${formatValue(cost, d.effects.cost || 0)} · ${formatValue(time, d.effects.time || 0)}`),

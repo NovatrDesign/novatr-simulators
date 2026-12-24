@@ -72,7 +72,7 @@ export const isMissed = (optionId) => optionId === MISSED;
 // where each clash can cause an event during construction.
 export function toEngineScenario(raw) {
   const decisions = raw.clashes.map((c) => ({
-    id: c.id, category: c.type, title: c.title, context: c.description,
+    id: c.id, category: [c.type, c.clashKind].filter(Boolean).join(', '), title: c.title, context: c.description,
     options: [
       ...c.options.map((o) => ({
         id: o.id, label: o.label, detail: o.detail, result: o.result, feedback: o.feedback,

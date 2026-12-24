@@ -87,7 +87,7 @@ A decision can have `showWhen` so it is only asked in some runs.
 
 - `structure`: the column grid, floor levels and sizes. Columns, beams and slabs are generated from these.
 - `elements`: every duct, pipe, tray and unit. A box is given by two opposite corners (`from`, `to`). A pipe is given by the centre of one end (`start`), its direction (`axis`), `length` and `diameter`. Units are metres; x runs along the building, y is up, z runs across.
-- `clashes`: each names the two `elements` that clash, the point where they meet (`at`), three `options`, and `ifMissed`.
+- `clashes`: each has a `clashKind` ("Hard clash" or "Soft clash", shown next to its label), names the two `elements` that clash, the point where they meet (`at`), three `options`, and `ifMissed`.
   - An option can have `moves` (how the model changes when it is chosen) and `onSite` (what it causes during construction).
 - `npm run check` also checks the geometry: every listed clash must really overlap, every fix that moves something must really clear it, and nothing may overlap that is not on the clash list.
 

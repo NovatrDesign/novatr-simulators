@@ -7,7 +7,7 @@ Vignesh asked for the build to go ahead without stopping for answers. Everything
 | # | Question | What was assumed for now | Where to change it |
 | --- | --- | --- | --- |
 | 1 | Simulation 1: which module, and what are its learning outcomes? | Programme **confirmed 2026-12-24**: Advanced Construction Management. Module unknown. Outcomes are proposals in `design-construction-pm.md`. | The design page and `sims/construction-pm/scenario.json` |
-| 2 | Simulation 2: which module, and what are its learning outcomes? | Programme **confirmed 2026-12-24**: BIM for MEP. Module unknown. Outcomes are proposals in `design-bim-coordination.md`. | `design-bim-coordination.md`, `sims/bim-coordination/scenario.json` |
+| 2 | Simulation 2: is Module M13 the right home, and are the outcomes acceptable? | Programme **confirmed 2026-12-24**: BIM Professional Program for MEP Engineers. Placement proposed from the C57 course master sheets: Module M13 Coordination & Clash Detection, building on session M05_L04. Outcomes rewritten from the sheets' concepts in `design-bim-coordination.md`. | `design-bim-coordination.md`, `sims/bim-coordination/scenario.json` |
 | 3 | Which brand colour for each simulation? | Simulation 2 uses Rose, the Brain's MEP colour. Simulation 1 uses Purple (the Brain's colour for combined content), because Construction Management has no track colour in the Brain. | `"track"` in each scenario file: `ARCHI`, `MEP` or `CIVIL` |
 | 4 | Text sizes for a web page. The Brain only has slide and Read asset sizes. | A proposed laptop scale (body 16 px, smallest 13 px). | `shared/css/tokens.css`, marked PROPOSED |
 | 5 | "Error" colour. It is blank in the Brain. | Orange dark 600 (a Brain colour) stands in for it. | `shared/css/tokens.css`, marked PROPOSED |
