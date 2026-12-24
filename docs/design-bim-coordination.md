@@ -1,6 +1,6 @@
 # One-page design: BIM coordination (clash review)
 
-Status: **draft.** Programme confirmed by Vignesh on 2026-12-24. Module confirmed by Vignesh on 2026-12-24: M13 Coordination & Clash Detection. Learning outcomes are drawn from the course master sheets and still to confirm. Scoring still to confirm. A subject expert must check every clash, rule and number (see `review-pack.md`).
+Status: **draft.** Programme confirmed by Vignesh on 2026-12-24. Module confirmed by Vignesh on 2026-12-24: M13 Coordination & Clash Detection. Learning outcomes accepted by Vignesh on 2026-12-24. Scoring still to confirm. A subject expert must check every clash, rule and number (see `review-pack.md`).
 
 ## Who it is for
 Learners on the BIM Professional Program for MEP Engineers (programme confirmed by Vignesh on 2026-12-24). The page uses the MEP brand colour (Rose).
@@ -15,7 +15,7 @@ Read from the two C57 course master sheets Vignesh shared on 2026-12-24. Vignesh
 
 M13 is marked "Global" in the sheet, so it is shared by the Architecture, Civil and MEP tracks. The simulation could serve all three with a change of brand colour.
 
-## Learning outcomes (proposed)
+## Learning outcomes (accepted by Vignesh, 2026-12-24)
 The sheets do not list learning outcomes as sentences. They list a module description, concepts and skills. The outcomes below are written from those, and each names the course concept it practises.
 
 After one or two runs the learner can:
@@ -70,6 +70,6 @@ Overall score = the average of the four. Bands: 85+, 60+, 35+, below 35.
 Seeing where things cross in space is the skill being taught, so this simulation uses a 3D view. Simulation 1 has no 3D because it would not help understanding there. If a browser cannot show 3D, the learner can still work through the clashes from a list.
 
 ## Open questions for Vignesh
-1. Are the learning outcomes above acceptable, and where inside M13 should it be used (proposed: at or before the M13_L04 workshop)?
+1. Where inside M13 should it be used (proposed: at or before the M13_L04 workshop)?
 2. Should learners be told how many clashes there are? Today they are not told while searching.
 3. Is "find by eye" the right emphasis, or should the simulation show an automatic clash report that the learner sorts and prioritises? Both are possible with the same data.
