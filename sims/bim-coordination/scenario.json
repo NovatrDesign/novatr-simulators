@@ -5,7 +5,7 @@
   "title": "BIM coordination: clash review",
   "reviewStatus": "needs SME review",
   "purpose": "Learners inspect a simple building model, find places where structure and services clash, choose how to resolve each one, and see what their choices cost during construction.",
-  "assumedProgramme": "BIM Professional Program for MEP Engineers (programme confirmed by Vignesh on 2026-12-24). PROPOSED placement, read from the C57 course master sheets: Studio S07, Module M13 'Coordination & Clash Detection', building on session M05_L04 'MEP Coordination & Corridor Sections'. Vignesh to confirm the placement.",
+  "assumedProgramme": "BIM Professional Program for MEP Engineers (programme confirmed by Vignesh on 2026-12-24). Placement confirmed by Vignesh on 2026-12-24: Studio S07, Module M13 'Coordination & Clash Detection' (C57 course master sheets). It builds on session M05_L04 'MEP Coordination & Corridor Sections'.",
   "courseLinks": [
     { "ref": "M13_L01", "concept": "Clashes and the importance of clash detection", "where": "The whole simulation: design-stage cost against site cost for each clash" },
     { "ref": "M13_L01", "concept": "Hard clash and soft clash", "where": "Each clash is labelled; C7 is the soft clash" },

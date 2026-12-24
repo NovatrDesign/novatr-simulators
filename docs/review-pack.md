@@ -263,7 +263,7 @@ The made-up project the learner works on. Check that it is believable and suitab
 | Ref | Item | What the simulation says | SME verdict |
 | --- | --- | --- | --- |
 | BC-A1 | Purpose | Learners inspect a simple building model, find places where structure and services clash, choose how to resolve each one, and see what their choices cost during construction. |  |
-| BC-A2 | Programme it supports | BIM Professional Program for MEP Engineers (programme confirmed by Vignesh on 2026-12-24). PROPOSED placement, read from the C57 course master sheets: Studio S07, Module M13 'Coordination & Clash Detection', building on session M05_L04 'MEP Coordination & Corridor Sections'. Vignesh to confirm the placement. |  |
+| BC-A2 | Programme it supports | BIM Professional Program for MEP Engineers (programme confirmed by Vignesh on 2026-12-24). Placement confirmed by Vignesh on 2026-12-24: Studio S07, Module M13 'Coordination & Clash Detection' (C57 course master sheets). It builds on session M05_L04 'MEP Coordination & Corridor Sections'. |  |
 | BC-A3 | Course link: M13_L01 | Clashes and the importance of clash detection. Where it appears: The whole simulation: design-stage cost against site cost for each clash |  |
 | BC-A4 | Course link: M13_L01 | Hard clash and soft clash. Where it appears: Each clash is labelled; C7 is the soft clash |  |
 | BC-A5 | Course link: M13_L03 | Reviewing and resolving clashes. Where it appears: The three ways to resolve each clash |  |
