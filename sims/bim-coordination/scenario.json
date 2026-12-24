@@ -5,9 +5,9 @@
   "title": "BIM coordination: clash review",
   "reviewStatus": "needs SME review",
   "purpose": "Learners inspect a simple building model, find places where structure and services clash, choose how to resolve each one, and see what their choices cost during construction.",
-  "assumedProgramme": "ASSUMPTION: a clash detection and coordination module in a BIM programme. Programme and module not yet confirmed by Vignesh.",
+  "assumedProgramme": "BIM for MEP. Programme confirmed by Vignesh on 2026-12-24. Module and learning outcomes still to come.",
   "smeNote": "The building, every clash, every figure and every 'who should move' rule below were written as illustrative placeholders by a non-expert. None is an industry standard. A subject expert must check all of them. The geometry is original and simplified: pipes are drawn level, and sizes are rounded.",
-  "track": "ARCHI",
+  "track": "MEP",
   "hints": 3,
   "metrics": [
     { "id": "resolved", "label": "Clashes dealt with", "short": "Dealt with", "suffix": " of 8", "deltaSuffix": "", "start": 0, "betterWhen": "higher", "min": 0, "max": 8, "scoring": { "full": 8, "zero": 2 }, "weight": 1 },

@@ -26,7 +26,7 @@ The made-up project the learner works on. Check that it is believable and suitab
 | Ref | Item | What the simulation says | SME verdict |
 | --- | --- | --- | --- |
 | CP-A1 | Purpose | Learners run a building project over six stages and see how planning, procurement, resource and risk decisions shape cost, time and quality. |  |
-| CP-A2 | Programme it supports | ASSUMPTION: Advanced Construction Management (with IIT Jammu). Not yet confirmed by Vignesh. |  |
+| CP-A2 | Programme it supports | Advanced Construction Management (with IIT Jammu). Programme confirmed by Vignesh on 2026-12-24. Module and learning outcomes still to come. |  |
 | CP-A3 | Lead text | Run the construction of a three-storey training centre from the first week to handover. Your early decisions will come back later. |  |
 | CP-A4 | Learner role | You are the project manager for the contractor building the Riverbend Skills Centre, a made-up three-storey concrete-framed building. The client wants it open in 48 weeks. You decide how the work is planned, bought, staffed and protected against risk. |  |
 | CP-A5 | Fact: Budget | ₹ 1,000 lakh (₹ 10 crore, illustrative) |  |
@@ -263,7 +263,7 @@ The made-up project the learner works on. Check that it is believable and suitab
 | Ref | Item | What the simulation says | SME verdict |
 | --- | --- | --- | --- |
 | BC-A1 | Purpose | Learners inspect a simple building model, find places where structure and services clash, choose how to resolve each one, and see what their choices cost during construction. |  |
-| BC-A2 | Programme it supports | ASSUMPTION: a clash detection and coordination module in a BIM programme. Programme and module not yet confirmed by Vignesh. |  |
+| BC-A2 | Programme it supports | BIM for MEP. Programme confirmed by Vignesh on 2026-12-24. Module and learning outcomes still to come. |  |
 | BC-A3 | Lead text | The structural and services models for a small two-storey building have been combined for the first time. Find where they clash and decide what to do about each one before it is built. |  |
 | BC-A4 | Learner role | You are the BIM coordinator. Each design team has modelled its own part: the concrete structure, the air ducts, the pipes, the sprinklers and the cable trays. Your job is to find where they run into each other and agree a fix while it is still only a drawing. |  |
 | BC-A5 | Fact: Building | 2 floors (A made-up concrete-framed block, 18 m by 12 m) |  |

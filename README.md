@@ -83,7 +83,7 @@ Rebuilds `docs/review-pack.md` and `docs/review-pack.csv` from the content files
 
 | # | Milestone | State |
 | --- | --- | --- |
-| 1 | One-page design for each simulation | Drafted; waiting for Vignesh to confirm programme, outcomes and scoring |
+| 1 | One-page design for each simulation | Drafted; programmes confirmed (Advanced Construction Management, BIM for MEP); modules, outcomes and scoring still to confirm |
 | 2 | Shared base with a tiny sample scenario | Built |
 | 3 | Simulation 1 playable from start to finish | Built |
 | 4 | Simulation 2 playable | Built |

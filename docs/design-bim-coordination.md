@@ -1,9 +1,9 @@
 # One-page design: BIM coordination (clash review)
 
-Status: **draft, written before the programme and module were named.** Vignesh to confirm. A subject expert must check every clash, rule and number (see `review-pack.md`).
+Status: **draft.** Programme confirmed by Vignesh on 2026-12-24: BIM for MEP. Module, learning outcomes and scoring still to confirm. A subject expert must check every clash, rule and number (see `review-pack.md`).
 
 ## Who it is for
-ASSUMPTION: learners on a BIM programme, in a module on clash detection and coordination. Programme and module not confirmed.
+Learners on BIM for MEP (confirmed by Vignesh on 2026-12-24). ASSUMPTION: it sits in a module on clash detection and coordination. The module is not yet named. The page uses the MEP brand colour (Rose).
 
 ## Learning outcomes (proposed)
 After one or two runs the learner can:
@@ -47,6 +47,6 @@ Overall score = the average of the four. Bands: 85+, 60+, 35+, below 35.
 Seeing where things cross in space is the skill being taught, so this simulation uses a 3D view. Simulation 1 has no 3D because it would not help understanding there. If a browser cannot show 3D, the learner can still work through the clashes from a list.
 
 ## Open questions for Vignesh
-1. Which programme and module does this support (Architecture, Civil or MEP)? The colour theme and the wording can follow.
+1. Which module of BIM for MEP does this support, and what are its learning outcomes? (The outcomes above are proposals.)
 2. Should learners be told how many clashes there are? Today they are not told while searching.
 3. Is "find by eye" the right emphasis, or should the simulation show an automatic clash report that the learner sorts and prioritises? Both are possible with the same data.

@@ -1,9 +1,9 @@
 # One-page design: Construction project manager
 
-Status: **draft, written without the programme outline.** Vignesh to confirm the programme, the learning outcomes and the scoring. A subject expert must check every number and consequence (see `review-pack.md`).
+Status: **draft, written without the programme outline.** Programme confirmed by Vignesh on 2026-12-24. Learning outcomes and scoring still to confirm. A subject expert must check every number and consequence (see `review-pack.md`).
 
 ## Who it is for
-ASSUMPTION: learners on Advanced Construction Management (with IIT Jammu). Not confirmed.
+Learners on Advanced Construction Management (with IIT Jammu). Confirmed by Vignesh on 2026-12-24. Which module it sits in is not yet known.
 
 ## Learning outcomes (proposed)
 After one or two runs the learner can:
@@ -53,6 +53,6 @@ Overall score = the average of the three. Four bands: 80+, 60+, 35+, below 35. I
 Overall score and band; each measure against the plan with its trend over the six stages; every event with the choice that caused it; take-away messages matched to what the learner did; each decision with feedback and the options not taken; a reflection question. It can be printed or saved as a PDF.
 
 ## Open questions for Vignesh
-1. Is the programme right, and what are its real learning outcomes?
+1. Which module does it sit in, and what are that module's real learning outcomes? (The outcomes above are proposals.)
 2. Should a run be scored for a grade, or only for the learner's own feedback?
 3. Is one fixed storyline right, or should events vary between runs? (Today they depend only on the learner's choices, so the same choices always give the same result. That makes it fair and easy for an expert to check.)
