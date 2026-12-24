@@ -4,6 +4,8 @@ Browser-based simulations where a learner makes decisions and sees the consequen
 
 Owner: Vignesh Pillai, Head of Learning Design, Novatr.
 
+**Phase 1 closed on 24 December 2026.** For the state of the build, what was and was not tested, and what mentors must approve, read [`PHASE-1.md`](PHASE-1.md).
+
 > **Status: draft.** Every number, rule and consequence in these simulations is an illustrative placeholder written by a non-expert. Nothing here should reach learners until a subject expert has approved it. Start with `docs/review-pack.md`.
 
 ## What is here
